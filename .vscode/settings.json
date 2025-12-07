@@ -43,6 +43,8 @@
         "**/*.meta": true,
         "**/*.prefab": true,
         "**/*.unity": true,
+        "**/*.controller": true,
+        "**/*.anim": true,
         "build/": true,
         "Build/": true,
         "Library/": true,

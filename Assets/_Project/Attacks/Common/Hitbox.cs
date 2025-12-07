@@ -5,13 +5,6 @@ using UnityEngine;
 public class Hitbox : MonoBehaviour
 {
     #region Editor
-
-    // ! TODO: this should come from a weapon/spell/other component, not from the hitbox itself!
-    [SerializeField]
-    [Min(0)]
-    private int damage;
-    public int Damage => damage;
-
     #endregion
     #region Events
 
@@ -22,6 +15,11 @@ public class Hitbox : MonoBehaviour
     public event Action<Hurtbox> Hit = (_) => { };
 
     #endregion
+    #region Private Values
+
+    public AttackData AttackData { get; private set; }
+
+    #endregion
     #region Unity Messages
 
     public void OnTriggerEnter(Collider other)
@@ -29,7 +27,17 @@ public class Hitbox : MonoBehaviour
         if (!other.TryGetComponent<Hurtbox>(out var hurtbox))
             return;
 
+        // TODO: only call this if the hit actually goes through?
+        // It is confusing to have 2 different components register hits
         Hit(hurtbox);
+    }
+
+    #endregion
+    #region Public Methods
+
+    public void SetAttackData(AttackData attackData)
+    {
+        AttackData = attackData;
     }
 
     #endregion
