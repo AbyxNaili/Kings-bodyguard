@@ -24,7 +24,7 @@ public class Hitbox : MonoBehaviour
 
     public void OnEnable()
     {
-        var attacker = GetComponentInParent<Attacker>();
+        var attacker = GetComponentInParent<DamageSource>();
 
         if (attacker == null)
         {
