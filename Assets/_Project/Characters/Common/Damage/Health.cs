@@ -8,6 +8,7 @@ public class Health : MonoBehaviour
     [SerializeField]
     [Min(0)]
     private int maxHealth;
+    public int MaxHealth => maxHealth;
 
     #endregion
     #region Events
@@ -32,13 +33,13 @@ public class Health : MonoBehaviour
         get => _currentHealth;
         private set
         {
-            int rawDelta = value - _currentHealth;
-            int delta = Math.Clamp(rawDelta, 0, (int)maxHealth);
+            int newValue = Math.Clamp(value, 0, maxHealth);
+            int delta = newValue - _currentHealth;
 
             if (delta == 0)
                 return;
 
-            _currentHealth += delta;
+            _currentHealth = newValue;
 
             HealthChanged(delta);
             if (value <= 0)
