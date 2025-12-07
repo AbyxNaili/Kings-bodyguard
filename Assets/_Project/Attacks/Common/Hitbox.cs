@@ -22,6 +22,22 @@ public class Hitbox : MonoBehaviour
     #endregion
     #region Unity Messages
 
+    public void OnEnable()
+    {
+        var attacker = GetComponentInParent<Attacker>();
+
+        if (attacker == null)
+        {
+            Debug.LogError(
+                "Hitbox without an attacker parent was enabled! Unable to get attack data."
+            );
+        }
+        else
+        {
+            AttackData = attacker.CurrentAttackData;
+        }
+    }
+
     public void OnTriggerEnter(Collider other)
     {
         if (!other.TryGetComponent<Hurtbox>(out var hurtbox))

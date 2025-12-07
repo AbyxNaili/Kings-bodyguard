@@ -33,7 +33,8 @@ public class DamageHandler : MonoBehaviour
     private void OnHit(Hitbox hitbox)
     {
         // ! TODO: invulnerability checks, damage mitigation/resistance checks, etc.
-        health.Damage(hitbox.Damage);
+        // ! TODO: knockback?
+        health.Damage(hitbox.AttackData.damage);
     }
 
     #endregion
