@@ -26,9 +26,6 @@ public class Health : MonoBehaviour
     #endregion
     #region Private Values
 
-    // ======================
-    // >>> Private values <<<
-    // ======================
     private int _currentHealth;
     public int CurrentHealth
     {
@@ -52,9 +49,6 @@ public class Health : MonoBehaviour
     #endregion
     #region Unity Messages
 
-    // ======================
-    // >>> Unity Messages <<<
-    // ======================
     public void Awake()
     {
         Restore();
@@ -62,10 +56,6 @@ public class Health : MonoBehaviour
 
     #endregion
     #region Public Methods
-
-    // ======================
-    // >>> Public Methods <<<
-    // ======================
 
     /// <summary>
     /// Restore health to full.
