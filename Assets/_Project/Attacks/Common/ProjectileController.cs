@@ -16,6 +16,7 @@ public class ProjectileController : MonoBehaviour
 
     void OnTriggerEnter(Collider collider)
     {
+        // TODO: trigger an external function / an event, instead of directly interfacing with the animator
         animator.SetTrigger("Impact");
     }
 }

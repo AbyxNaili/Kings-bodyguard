@@ -17,7 +17,7 @@ public class Hurtbox : MonoBehaviour
     #endregion
     #region Private Values
 
-    // Maybe a list, since this won't be large?
+    // ? Maybe a list, since this won't be large?
     readonly private HashSet<(string name, int id)> ignoredAttackIds = new();
 
     #endregion

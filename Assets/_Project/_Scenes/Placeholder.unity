@@ -757,13 +757,28 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4963147602859972580, guid: 8c286417f8a5a2d458ac4e1288ddabfc, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: a3c7be87f05f2084a8919859974b8c0b, type: 2}
+    - target: {fileID: 4963147602859972580, guid: 8c286417f8a5a2d458ac4e1288ddabfc, type: 3}
+      propertyPath: m_WarningMessage
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5618708425748944214, guid: 8c286417f8a5a2d458ac4e1288ddabfc, type: 3}
+      propertyPath: attackAnimator
+      value: 
+      objectReference: {fileID: 1037235363024267952}
     - target: {fileID: 8524977399089773028, guid: 8c286417f8a5a2d458ac4e1288ddabfc, type: 3}
       propertyPath: m_Name
       value: PlayerContainer
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 708035702987056667, guid: 8c286417f8a5a2d458ac4e1288ddabfc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1799380004627372153}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8c286417f8a5a2d458ac4e1288ddabfc, type: 3}
 --- !u!1001 &1631217256
