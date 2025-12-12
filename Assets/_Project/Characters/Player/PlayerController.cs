@@ -1,6 +1,5 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(CharacterController))]
 public class PlayerController : MonoBehaviour
@@ -18,7 +17,7 @@ public class PlayerController : MonoBehaviour
     public float parryDuration = 0.3f;
     public float parryCooldown = 1.0f;
 
-    public bool IsParrying { get; private set; } // Public getter for damage system
+    public bool IsParrying { get; private set; }
 
     private PlayerControls _inputActions;
     private CharacterController _controller;

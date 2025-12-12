@@ -45,7 +45,7 @@ GameObject:
   - component: {fileID: 4558955602848890649}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -110,6 +110,8 @@ MonoBehaviour:
   dashSpeed: 25
   dashDuration: 0.2
   dashCooldown: 0.5
+  parryDuration: 0.3
+  parryCooldown: 1
 --- !u!1 &2160848351234972126
 GameObject:
   m_ObjectHideFlags: 0

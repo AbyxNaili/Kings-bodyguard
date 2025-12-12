@@ -4,16 +4,15 @@ using UnityEngine.AI;
 public class Enemy1Controller : MonoBehaviour
 {
     [Header("Settings")]
-    public Transform player; // Drag your player here
-    public float detectionRange = 10f; // How far enemy can see
-    public float attackRange = 2f; // How close to stop and hit
-    public float attackCooldown = 1.5f; // Seconds between hits
+    public float detectionRange = 10f;
+    public float attackRange = 2f;
+    public float attackCooldown = 1.5f;
+    public float rotationSpeed = 5f;
 
-    // State Variables
+    private Transform _player;
     private NavMeshAgent agent;
     private float lastAttackTime;
 
-    // The simplified Brain
     private enum State
     {
         Idle,
@@ -27,17 +26,18 @@ public class Enemy1Controller : MonoBehaviour
     {
         agent = GetComponent<NavMeshAgent>();
 
-        // 2.5D FIX: Prevent the agent from rotating the 3D model weirdly
-        // We will handle facing direction manually if needed.
-        agent.updateRotation = false;
-        agent.updateUpAxis = false; // ONLY use this if you are using NavMeshPlus (2D mode)
+        agent.updateUpAxis = false;
 
         currentState = State.Idle;
     }
 
+    void Awake()
+    {
+        _player = GameObject.FindGameObjectWithTag("Player").transform;
+    }
+
     void Update()
     {
-        // Run the logic for the current state every frame
         switch (currentState)
         {
             case State.Idle:
@@ -54,8 +54,7 @@ public class Enemy1Controller : MonoBehaviour
 
     void HandleIdle()
     {
-        // Logic: Search for player
-        float distance = Vector3.Distance(transform.position, player.position);
+        float distance = Vector3.Distance(transform.position, _player.position);
         if (distance < detectionRange)
         {
             currentState = State.Chase;
@@ -64,24 +63,22 @@ public class Enemy1Controller : MonoBehaviour
 
     void HandleChase()
     {
-        // Logic: Move
         agent.isStopped = false;
-        agent.SetDestination(player.position);
+        agent.SetDestination(_player.position);
+        FaceTarget();
 
-        // Logic: Face the movement direction (Simple 2.5D Flip)
         if (agent.velocity.x > 0.1f)
             transform.localScale = new Vector3(1, 1, 1);
         else if (agent.velocity.x < -0.1f)
             transform.localScale = new Vector3(-1, 1, 1);
 
-        // Logic: Check distance
-        float distance = Vector3.Distance(transform.position, player.position);
+        float distance = Vector3.Distance(transform.position, _player.position);
 
         if (distance <= attackRange)
         {
             currentState = State.Attack;
         }
-        else if (distance > detectionRange * 1.5f) // Player ran away far
+        else if (distance > detectionRange * 1.5f)
         {
             currentState = State.Idle;
             agent.isStopped = true;
@@ -90,32 +87,43 @@ public class Enemy1Controller : MonoBehaviour
 
     void HandleAttack()
     {
-        // Logic: Stop moving
+        FaceTarget();
         agent.isStopped = true;
 
-        // Logic: Attack cooldown
         if (Time.time > lastAttackTime + attackCooldown)
         {
             PerformAttack();
             lastAttackTime = Time.time;
         }
 
-        // Logic: If player moves out of range, chase again
-        float distance = Vector3.Distance(transform.position, player.position);
+        float distance = Vector3.Distance(transform.position, _player.position);
         if (distance > attackRange)
         {
             currentState = State.Chase;
         }
     }
 
+    void FaceTarget()
+    {
+        Vector3 direction = (_player.position - transform.position).normalized;
+        direction.y = 0;
+
+        if (direction != Vector3.zero)
+        {
+            Quaternion lookRotation = Quaternion.LookRotation(direction);
+            transform.rotation = Quaternion.Slerp(
+                transform.rotation,
+                lookRotation,
+                Time.deltaTime * rotationSpeed
+            );
+        }
+    }
+
     void PerformAttack()
     {
         Debug.Log("Attack performed!");
-        // Add your animation trigger here:
-        // animator.SetTrigger("Attack");
     }
 
-    // Visual debugging to see ranges in the Scene view
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;
