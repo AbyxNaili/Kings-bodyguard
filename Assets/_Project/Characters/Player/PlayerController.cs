@@ -1,148 +1,172 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(CharacterController))]
 public class PlayerController : MonoBehaviour
 {
-    [Header("Movement Settings")]
-    public float moveSpeed = 12f;
-    public float rotationSpeed = 1000f;
+	[Header("Movement Settings")]
+	public float moveSpeed = 12f;
+	public float rotationSpeed = 1000f;
 
-    [Header("Dash Settings")]
-    public float dashSpeed = 25f;
-    public float dashDuration = 0.2f;
-    public float dashCooldown = 0.5f;
+	[Header("Dash Settings")]
+	public float dashSpeed = 25f;
+	public float dashDuration = 0.2f;
+	public float dashCooldown = 0.5f;
 
-    [Header("Parry Settings")]
-    public float parryDuration = 0.3f;
-    public float parryCooldown = 1.0f;
+	[Header("Parry Settings")]
+	public float parryDuration = 0.3f;
+	public float parryCooldown = 1.0f;
 
-    public bool IsParrying { get; private set; }
+	public bool IsParrying { get; private set; }
 
-    private PlayerControls _inputActions;
-    private CharacterController _controller;
-    private Vector2 _moveInput;
-    private Vector3 _velocity;
+	private PlayerControls _inputActions;
+	private CharacterController _controller;
+	private Vector2 _moveInput;
+	private Vector3 _velocity;
 
-    // State
-    private bool _isDashing;
-    private float _lastDashTime;
-    private float _lastParryTime;
-    private float _gravity = -20f;
+	[SerializeField]
+	private Animator _animator;
 
-    private void Awake()
-    {
-        _controller = GetComponent<CharacterController>();
-        _inputActions = new PlayerControls();
+	private enum State
+	{
+		Idle,
+		Chase,
+		Attack,
+		Cast,
+		Dash,
+		Parry,
+	}
 
-        _inputActions.Gameplay.Move.performed += ctx => _moveInput = ctx.ReadValue<Vector2>();
-        _inputActions.Gameplay.Move.canceled += ctx => _moveInput = Vector2.zero;
-        _inputActions.Gameplay.Dash.performed += ctx => TryDash();
-        _inputActions.Gameplay.Parry.performed += ctx => TryParry();
-    }
+	private State currentState
+	{
+		get { return currentState; }
+		set
+		{
+			currentState = value;
+			_animator.SetTrigger(Enum.GetName(typeof(State), value));
+		}
+	}
 
-    private void OnEnable() => _inputActions.Enable();
+	// State
+	private bool _isDashing;
+	private float _lastDashTime;
+	private float _lastParryTime;
+	private float _gravity = -20f;
 
-    private void OnDisable() => _inputActions.Disable();
+	private void Awake()
+	{
+		_controller = GetComponent<CharacterController>();
+		_inputActions = new PlayerControls();
 
-    private void Update()
-    {
-        if (_isDashing) { }
-        else if (IsParrying)
-        {
-            ApplyGravity();
-        }
-        else
-        {
-            HandleMovement();
-            HandleRotation();
-            ApplyGravity();
-        }
-    }
+		_inputActions.Gameplay.Move.performed += ctx => _moveInput = ctx.ReadValue<Vector2>();
+		_inputActions.Gameplay.Move.canceled += ctx => _moveInput = Vector2.zero;
+		_inputActions.Gameplay.Dash.performed += ctx => TryDash();
+		_inputActions.Gameplay.Parry.performed += ctx => TryParry();
+	}
 
-    private void HandleMovement()
-    {
-        Vector3 move = new Vector3(_moveInput.x, 0, _moveInput.y);
+	private void OnEnable() => _inputActions.Enable();
 
-        _controller.Move(move * moveSpeed * Time.deltaTime);
-    }
+	private void OnDisable() => _inputActions.Disable();
 
-    private void HandleRotation()
-    {
-        if (_moveInput.sqrMagnitude > 0.1f)
-        {
-            Vector3 targetDirection = new Vector3(_moveInput.x, 0, _moveInput.y);
-            Quaternion targetRotation = Quaternion.LookRotation(targetDirection, Vector3.up);
-            transform.rotation = Quaternion.RotateTowards(
-                transform.rotation,
-                targetRotation,
-                rotationSpeed * Time.deltaTime
-            );
-        }
-    }
+	private void Update()
+	{
+		if (_isDashing) { }
+		else if (IsParrying)
+		{
+			ApplyGravity();
+		}
+		else
+		{
+			HandleMovement();
+			HandleRotation();
+			ApplyGravity();
+		}
+	}
 
-    private void TryDash()
-    {
-        if (Time.time < _lastDashTime + dashCooldown || _isDashing || IsParrying)
-            return;
+	private void HandleMovement()
+	{
+		Vector3 move = new Vector3(_moveInput.x, 0, _moveInput.y);
 
-        StartCoroutine(DashRoutine());
-    }
+		_controller.Move(move * moveSpeed * Time.deltaTime);
+	}
 
-    private IEnumerator DashRoutine()
-    {
-        _isDashing = true;
-        _lastDashTime = Time.time;
+	private void HandleRotation()
+	{
+		if (_moveInput.sqrMagnitude > 0.1f)
+		{
+			Vector3 targetDirection = new Vector3(_moveInput.x, 0, _moveInput.y);
+			Quaternion targetRotation = Quaternion.LookRotation(targetDirection, Vector3.up);
+			transform.rotation = Quaternion.RotateTowards(
+				transform.rotation,
+				targetRotation,
+				rotationSpeed * Time.deltaTime
+			);
+		}
+	}
 
-        Vector3 dashDir;
+	private void TryDash()
+	{
+		if (Time.time < _lastDashTime + dashCooldown || _isDashing || IsParrying)
+			return;
 
-        if (_moveInput.sqrMagnitude > 0.1f)
-        {
-            dashDir = new Vector3(_moveInput.x, 0, _moveInput.y).normalized;
-        }
-        else
-        {
-            dashDir = transform.forward;
-        }
+		StartCoroutine(DashRoutine());
+	}
 
-        float startTime = Time.time;
+	private IEnumerator DashRoutine()
+	{
+		_isDashing = true;
+		_lastDashTime = Time.time;
 
-        while (Time.time < startTime + dashDuration)
-        {
-            _controller.Move(dashDir * dashSpeed * Time.deltaTime);
-            transform.forward = dashDir;
-            yield return null;
-        }
+		Vector3 dashDir;
 
-        _isDashing = false;
-    }
+		if (_moveInput.sqrMagnitude > 0.1f)
+		{
+			dashDir = new Vector3(_moveInput.x, 0, _moveInput.y).normalized;
+		}
+		else
+		{
+			dashDir = transform.forward;
+		}
 
-    private void TryParry()
-    {
-        if (Time.time < _lastParryTime + parryCooldown || IsParrying || _isDashing)
-            return;
+		float startTime = Time.time;
 
-        StartCoroutine(ParryRoutine());
-    }
+		while (Time.time < startTime + dashDuration)
+		{
+			_controller.Move(dashDir * dashSpeed * Time.deltaTime);
+			transform.forward = dashDir;
+			yield return null;
+		}
 
-    private IEnumerator ParryRoutine()
-    {
-        IsParrying = true;
-        _lastParryTime = Time.time;
+		_isDashing = false;
+	}
 
-        yield return new WaitForSeconds(parryDuration);
+	private void TryParry()
+	{
+		if (Time.time < _lastParryTime + parryCooldown || IsParrying || _isDashing)
+			return;
 
-        IsParrying = false;
-    }
+		StartCoroutine(ParryRoutine());
+	}
 
-    private void ApplyGravity()
-    {
-        if (_controller.isGrounded && _velocity.y < 0)
-        {
-            _velocity.y = -2f;
-        }
+	private IEnumerator ParryRoutine()
+	{
+		IsParrying = true;
+		_lastParryTime = Time.time;
 
-        _velocity.y += _gravity * Time.deltaTime;
-        _controller.Move(_velocity * Time.deltaTime);
-    }
+		yield return new WaitForSeconds(parryDuration);
+
+		IsParrying = false;
+	}
+
+	private void ApplyGravity()
+	{
+		if (_controller.isGrounded && _velocity.y < 0)
+		{
+			_velocity.y = -2f;
+		}
+
+		_velocity.y += _gravity * Time.deltaTime;
+		_controller.Move(_velocity * Time.deltaTime);
+	}
 }

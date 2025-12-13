@@ -2891,6 +2891,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7181386680002760028}
   - component: {fileID: 3588240740487822706}
+  - component: {fileID: -8282218332013948930}
   m_Layer: 0
   m_Name: Undead
   m_TagString: Untagged
@@ -2937,6 +2938,23 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &-8282218332013948930
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7992475566124980539}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c9718ccfb6bc6140b21f370c0a256b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MeleeEnemyController
+  detectionRange: 10
+  attackRange: 2
+  attackCooldown: 1.5
+  rotationSpeed: 5
+  _animator: {fileID: 3588240740487822706}
 --- !u!1 &8065409894146241941
 GameObject:
   m_ObjectHideFlags: 0

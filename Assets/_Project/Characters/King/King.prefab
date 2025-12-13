@@ -1327,6 +1327,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5118603819130107287}
   - component: {fileID: 3665370042413254268}
+  - component: {fileID: 7704838053853310519}
   m_Layer: 0
   m_Name: King
   m_TagString: Untagged
@@ -1375,6 +1376,23 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &7704838053853310519
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5414758000443253801}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06e336f10fde52e4f9e97a8796d44045, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MageEnemyController
+  detectionRange: 15
+  castRange: 8
+  rotationSpeed: 5
+  spellCooldown: 3
+  _animator: {fileID: 3665370042413254268}
 --- !u!1 &5416784480504301232
 GameObject:
   m_ObjectHideFlags: 0
