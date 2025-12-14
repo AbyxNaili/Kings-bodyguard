@@ -1,0 +1,29 @@
+:root {
+    --bar-color: rgb(128, 0, 0);
+    --border-color: rgb(128, 0, 0);
+    --background-color: rgba(255, 255, 255, 0);
+}
+
+.kb-ui-bar {
+}
+
+.kb-ui-bar .unity-progress-bar__background {
+    background-color: var(--background-color);
+    --new-var-1: rgb(0, 0, 0);
+    border-top-color: var(--border-color);
+    border-right-color: var(--border-color);
+    border-bottom-color: var(--border-color);
+    border-left-color: var(--border-color);
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+    border-bottom-left-radius: 8px;
+}
+
+.kb-ui-bar .unity-progress-bar__progress {
+    background-color: var(--bar-color);
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+    border-bottom-left-radius: 5px;
+}
