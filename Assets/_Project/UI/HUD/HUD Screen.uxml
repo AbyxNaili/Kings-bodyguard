@@ -1,7 +1,17 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <ui:Template name="Health Bar" src="project://database/Assets/_Project/UI/HUD/Health%20Bar/Health%20Bar.uxml?fileID=9197481963319205126&amp;guid=a4e2e83d49cb00f4db64c06fc837da8f&amp;type=3#Health Bar" />
-    <ui:VisualElement name="top-ui" style="flex-direction: row; justify-content: space-between;">
-        <ui:Instance template="Health Bar" name="health-bar" style="width: 30%;" />
-        <ui:Instance template="Health Bar" name="mana-bar" style="width: 30%;" />
+    <Style src="project://database/Assets/_Project/UI/HUD/Health%20Bar/Health%20Bar.uss?fileID=7433441132597879392&amp;guid=6da8a44a0b43d1f4a9312fad473324fc&amp;type=3#Health Bar" />
+    <ui:VisualElement name="hud-screen" data-source="project://database/Assets/_Project/UI/HUD/HUD%20Data%20Source.asset?fileID=11400000&amp;guid=16a32ac863021434abe5a4e87a3dc188&amp;type=2#HUD Data Source" style="flex-grow: 1;">
+        <ui:VisualElement name="top-ui" style="flex-direction: row; justify-content: space-between;">
+            <ui:ProgressBar name="health-bar" high-value="1" value="0.3" class="kb-ui-bar" style="width: 30%;">
+                <Bindings>
+                    <ui:DataBinding property="value" data-source-path="healthFillLevel" binding-mode="ToTarget" />
+                </Bindings>
+            </ui:ProgressBar>
+            <ui:ProgressBar name="mana-bar" high-value="1" class="kb-ui-bar" style="width: 30%;">
+                <Bindings>
+                    <ui:DataBinding property="value" data-source-path="manaFillLevel" binding-mode="ToTarget" />
+                </Bindings>
+            </ui:ProgressBar>
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

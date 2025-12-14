@@ -1,4 +1,0 @@
-<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <Style src="project://database/Assets/_Project/UI/HUD/Health%20Bar/Health%20Bar.uss?fileID=7433441132597879392&amp;guid=6da8a44a0b43d1f4a9312fad473324fc&amp;type=3#Health Bar" />
-    <ui:ProgressBar class="kb-ui-bar" />
-</ui:UXML>

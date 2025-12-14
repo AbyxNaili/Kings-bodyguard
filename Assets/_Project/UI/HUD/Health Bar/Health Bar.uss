@@ -27,3 +27,8 @@
     border-bottom-right-radius: 5px;
     border-bottom-left-radius: 5px;
 }
+
+.kb-ui-bar#mana-bar {
+    --bar-color: rgb(0, 18, 255);
+    --border-color: rgb(0, 18, 255);
+}
