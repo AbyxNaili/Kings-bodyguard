@@ -4,144 +4,148 @@ using UnityEngine.AI;
 
 public class MageEnemyController : MonoBehaviour
 {
-	[Header("Settings")]
-	public float detectionRange = 15f;
-	public float castRange = 8f;
-	public float rotationSpeed = 5f;
-	public float spellCooldown = 3.0f;
+    [Header("Settings")]
+    public float detectionRange = 15f;
+    public float castRange = 8f;
+    public float rotationSpeed = 5f;
+    public float spellCooldown = 3.0f;
 
-	private Transform _player;
-	private NavMeshAgent agent;
-	private float lastCastTime;
+    private Transform _player;
+    private NavMeshAgent agent;
+    private float lastCastTime;
 
-	[SerializeField]
-	private Animator _animator;
+    [SerializeField]
+    private Animator _animator;
 
-	private enum State
-	{
-		Idle,
-		Chase,
-		Attack,
-	}
+    private enum State
+    {
+        Idle,
+        Chase,
+        Attack,
+    }
 
-	private State currentState
-	{
-		get { return currentState; }
-		set
-		{
-			currentState = value;
-			_animator.SetTrigger(Enum.GetName(typeof(State), value));
-		}
-	}
+    private State _currentState;
 
-	void Start()
-	{
-		agent = GetComponent<NavMeshAgent>();
+    private State currentState
+    {
+        get { return _currentState; }
+        set
+        {
+            //if (_currentState == value)
+            //    return;
+            _currentState = value;
+            _animator.SetTrigger(Enum.GetName(typeof(State), value));
+        }
+    }
 
-		agent.updateRotation = false;
-		agent.updateUpAxis = false;
-		agent.stoppingDistance = castRange - 1f;
+    void Start()
+    {
+        agent = GetComponent<NavMeshAgent>();
 
-		currentState = State.Idle;
-	}
+        agent.updateRotation = false;
+        agent.updateUpAxis = false;
+        agent.stoppingDistance = castRange - 1f;
 
-	void Awake()
-	{
-		_player = GameObject.FindGameObjectWithTag("Player").transform;
-	}
+        currentState = State.Idle;
+    }
 
-	void Update()
-	{
-		// Run the logic for the current state every frame
-		switch (currentState)
-		{
-			case State.Idle:
-				HandleIdle();
-				break;
-			case State.Chase:
-				HandleChase();
-				break;
-			case State.Attack:
-				HandleAttack();
-				break;
-		}
-	}
+    void Awake()
+    {
+        _player = GameObject.FindGameObjectWithTag("Player").transform;
+    }
 
-	void HandleIdle()
-	{
-		float distance = Vector3.Distance(transform.position, _player.position);
-		if (distance < detectionRange)
-		{
-			currentState = State.Chase;
-		}
-	}
+    void Update()
+    {
+        // Run the logic for the current state every frame
+        switch (currentState)
+        {
+            case State.Idle:
+                HandleIdle();
+                break;
+            case State.Chase:
+                HandleChase();
+                break;
+            case State.Attack:
+                HandleAttack();
+                break;
+        }
+    }
 
-	void HandleChase()
-	{
-		agent.isStopped = false;
-		agent.SetDestination(_player.position);
-		FaceTarget();
+    void HandleIdle()
+    {
+        float distance = Vector3.Distance(transform.position, _player.position);
+        if (distance < detectionRange)
+        {
+            currentState = State.Chase;
+        }
+    }
 
-		float distance = Vector3.Distance(transform.position, _player.position);
+    void HandleChase()
+    {
+        agent.isStopped = false;
+        agent.SetDestination(_player.position);
+        FaceTarget();
 
-		if (distance <= castRange)
-		{
-			currentState = State.Attack;
-			agent.isStopped = true;
-			agent.ResetPath();
-		}
+        float distance = Vector3.Distance(transform.position, _player.position);
 
-		if (distance > detectionRange * 1.5f)
-		{
-			currentState = State.Idle;
-		}
-	}
+        if (distance <= castRange)
+        {
+            currentState = State.Attack;
+            agent.isStopped = true;
+            agent.ResetPath();
+        }
 
-	void HandleAttack()
-	{
-		FaceTarget();
+        if (distance > detectionRange * 1.5f)
+        {
+            currentState = State.Idle;
+        }
+    }
 
-		float distance = Vector3.Distance(transform.position, _player.position);
+    void HandleAttack()
+    {
+        FaceTarget();
 
-		if (distance > castRange)
-		{
-			currentState = State.Chase;
-			return;
-		}
+        float distance = Vector3.Distance(transform.position, _player.position);
 
-		if (Time.time >= lastCastTime + spellCooldown)
-		{
-			CastSpell();
-			lastCastTime = Time.time;
-		}
-	}
+        if (distance > castRange)
+        {
+            currentState = State.Chase;
+            return;
+        }
 
-	void CastSpell()
-	{
-		Debug.Log("Cast Spell!");
-	}
+        if (Time.time >= lastCastTime + spellCooldown)
+        {
+            CastSpell();
+            lastCastTime = Time.time;
+        }
+    }
 
-	void FaceTarget()
-	{
-		Vector3 direction = (_player.position - transform.position).normalized;
-		direction.y = 0;
+    void CastSpell()
+    {
+        Debug.Log("Cast Spell!");
+    }
 
-		if (direction != Vector3.zero)
-		{
-			Quaternion lookRotation = Quaternion.LookRotation(direction);
-			transform.rotation = Quaternion.Slerp(
-				transform.rotation,
-				lookRotation,
-				Time.deltaTime * rotationSpeed
-			);
-		}
-	}
+    void FaceTarget()
+    {
+        Vector3 direction = (_player.position - transform.position).normalized;
+        direction.y = 0;
 
-	void OnDrawGizmosSelected()
-	{
-		Gizmos.color = Color.yellow;
-		Gizmos.DrawWireSphere(transform.position, detectionRange);
-		Gizmos.color = Color.cyan;
-		Gizmos.DrawWireSphere(transform.position, castRange);
-	}
+        if (direction != Vector3.zero)
+        {
+            Quaternion lookRotation = Quaternion.LookRotation(direction);
+            transform.rotation = Quaternion.Slerp(
+                transform.rotation,
+                lookRotation,
+                Time.deltaTime * rotationSpeed
+            );
+        }
+    }
+
+    void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(transform.position, detectionRange);
+        Gizmos.color = Color.cyan;
+        Gizmos.DrawWireSphere(transform.position, castRange);
+    }
 }

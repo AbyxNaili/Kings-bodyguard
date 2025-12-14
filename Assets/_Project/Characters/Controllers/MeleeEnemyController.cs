@@ -4,143 +4,147 @@ using UnityEngine.AI;
 
 public class MeleeEnemyController : MonoBehaviour
 {
-	[Header("Settings")]
-	public float detectionRange = 10f;
-	public float attackRange = 2f;
-	public float attackCooldown = 1.5f;
-	public float rotationSpeed = 5f;
+    [Header("Settings")]
+    public float detectionRange = 10f;
+    public float attackRange = 2f;
+    public float attackCooldown = 1.5f;
+    public float rotationSpeed = 5f;
 
-	private Transform _player;
-	private NavMeshAgent agent;
-	private float lastAttackTime;
+    private Transform _player;
+    private NavMeshAgent agent;
+    private float lastAttackTime;
 
-	[SerializeField]
-	private Animator _animator;
+    [SerializeField]
+    private Animator _animator;
 
-	private enum State
-	{
-		Idle,
-		Chase,
-		Attack,
-	}
+    private enum State
+    {
+        Idle,
+        Chase,
+        Attack,
+    }
 
-	private State currentState
-	{
-		get { return currentState; }
-		set
-		{
-			currentState = value;
-			_animator.SetTrigger(Enum.GetName(typeof(State), value));
-		}
-	}
+    private State _currentState;
 
-	void Start()
-	{
-		agent = GetComponent<NavMeshAgent>();
+    private State currentState
+    {
+        get { return _currentState; }
+        set
+        {
+            //if (_currentState == value)
+            //    return;
+            _currentState = value;
+            _animator.SetTrigger(Enum.GetName(typeof(State), value));
+        }
+    }
 
-		agent.updateUpAxis = false;
+    void Start()
+    {
+        agent = GetComponent<NavMeshAgent>();
 
-		currentState = State.Idle;
-	}
+        agent.updateUpAxis = false;
 
-	void Awake()
-	{
-		_player = GameObject.FindGameObjectWithTag("Player").transform;
-	}
+        currentState = State.Idle;
+    }
 
-	void Update()
-	{
-		switch (currentState)
-		{
-			case State.Idle:
-				HandleIdle();
-				break;
-			case State.Chase:
-				HandleChase();
-				break;
-			case State.Attack:
-				HandleAttack();
-				break;
-		}
-	}
+    void Awake()
+    {
+        _player = GameObject.FindGameObjectWithTag("Player").transform;
+    }
 
-	void HandleIdle()
-	{
-		float distance = Vector3.Distance(transform.position, _player.position);
-		if (distance < detectionRange)
-		{
-			currentState = State.Chase;
-		}
-	}
+    void Update()
+    {
+        switch (currentState)
+        {
+            case State.Idle:
+                HandleIdle();
+                break;
+            case State.Chase:
+                HandleChase();
+                break;
+            case State.Attack:
+                HandleAttack();
+                break;
+        }
+    }
 
-	void HandleChase()
-	{
-		agent.isStopped = false;
-		agent.SetDestination(_player.position);
-		FaceTarget();
+    void HandleIdle()
+    {
+        float distance = Vector3.Distance(transform.position, _player.position);
+        if (distance < detectionRange)
+        {
+            currentState = State.Chase;
+        }
+    }
 
-		if (agent.velocity.x > 0.1f)
-			transform.localScale = new Vector3(1, 1, 1);
-		else if (agent.velocity.x < -0.1f)
-			transform.localScale = new Vector3(-1, 1, 1);
+    void HandleChase()
+    {
+        agent.isStopped = false;
+        agent.SetDestination(_player.position);
+        FaceTarget();
 
-		float distance = Vector3.Distance(transform.position, _player.position);
+        if (agent.velocity.x > 0.1f)
+            transform.localScale = new Vector3(1, 1, 1);
+        else if (agent.velocity.x < -0.1f)
+            transform.localScale = new Vector3(-1, 1, 1);
 
-		if (distance <= attackRange)
-		{
-			currentState = State.Attack;
-		}
-		else if (distance > detectionRange * 1.5f)
-		{
-			currentState = State.Idle;
-			agent.isStopped = true;
-		}
-	}
+        float distance = Vector3.Distance(transform.position, _player.position);
 
-	void HandleAttack()
-	{
-		FaceTarget();
-		agent.isStopped = true;
+        if (distance <= attackRange)
+        {
+            currentState = State.Attack;
+        }
+        else if (distance > detectionRange * 1.5f)
+        {
+            currentState = State.Idle;
+            agent.isStopped = true;
+        }
+    }
 
-		if (Time.time > lastAttackTime + attackCooldown)
-		{
-			PerformAttack();
-			lastAttackTime = Time.time;
-		}
+    void HandleAttack()
+    {
+        FaceTarget();
+        agent.isStopped = true;
 
-		float distance = Vector3.Distance(transform.position, _player.position);
-		if (distance > attackRange)
-		{
-			currentState = State.Chase;
-		}
-	}
+        if (Time.time > lastAttackTime + attackCooldown)
+        {
+            PerformAttack();
+            lastAttackTime = Time.time;
+        }
 
-	void FaceTarget()
-	{
-		Vector3 direction = (_player.position - transform.position).normalized;
-		direction.y = 0;
+        float distance = Vector3.Distance(transform.position, _player.position);
+        if (distance > attackRange)
+        {
+            currentState = State.Chase;
+        }
+    }
 
-		if (direction != Vector3.zero)
-		{
-			Quaternion lookRotation = Quaternion.LookRotation(direction);
-			transform.rotation = Quaternion.Slerp(
-				transform.rotation,
-				lookRotation,
-				Time.deltaTime * rotationSpeed
-			);
-		}
-	}
+    void FaceTarget()
+    {
+        Vector3 direction = (_player.position - transform.position).normalized;
+        direction.y = 0;
 
-	void PerformAttack()
-	{
-		Debug.Log("Attack performed!");
-	}
+        if (direction != Vector3.zero)
+        {
+            Quaternion lookRotation = Quaternion.LookRotation(direction);
+            transform.rotation = Quaternion.Slerp(
+                transform.rotation,
+                lookRotation,
+                Time.deltaTime * rotationSpeed
+            );
+        }
+    }
 
-	void OnDrawGizmosSelected()
-	{
-		Gizmos.color = Color.yellow;
-		Gizmos.DrawWireSphere(transform.position, detectionRange);
-		Gizmos.color = Color.red;
-		Gizmos.DrawWireSphere(transform.position, attackRange);
-	}
+    void PerformAttack()
+    {
+        Debug.Log("Attack performed!");
+    }
+
+    void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(transform.position, detectionRange);
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, attackRange);
+    }
 }
