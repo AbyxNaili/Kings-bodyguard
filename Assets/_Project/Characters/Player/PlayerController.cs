@@ -20,8 +20,8 @@ public class PlayerController : MonoBehaviour
     public float parryCooldown = 1.0f;
 
     [Header("Attack Settings")]
-    public float attackLockTime = 0.4f; // Time stuck in Attack animation
-    public float attackCooldown = 0.5f;
+    public float attackLockTime = 1f; // Time stuck in Attack animation
+    public float attackCooldown = 2f;
 
     public float castLockTime = 0.5f; // Time stuck in Cast animation
     public LayerMask groundLayer;
@@ -63,6 +63,7 @@ public class PlayerController : MonoBehaviour
         {
             if (_currentState == value)
                 return;
+            Debug.Log($"State changed to: {value}");
 
             _currentState = value;
             _animator.SetTrigger(Enum.GetName(typeof(State), value));
@@ -302,6 +303,7 @@ public class PlayerController : MonoBehaviour
     {
         currentState = State.Attack; // Triggers "Attack" animation
         _lastAttackTime = Time.time;
+        Debug.Log("Swing Sword!");
 
         LookAtMouse(); // Snap to target before swinging
 

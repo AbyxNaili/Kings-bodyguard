@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -9,6 +10,7 @@ public class MageEnemyController : MonoBehaviour
     public float castRange = 8f;
     public float rotationSpeed = 5f;
     public float spellCooldown = 3.0f;
+    public float spellLockTime = 3.0f;
 
     private Transform _player;
     private NavMeshAgent agent;
@@ -33,6 +35,7 @@ public class MageEnemyController : MonoBehaviour
         {
             //if (_currentState == value)
             //    return;
+            //Debug.Log($"State changed to: {value}");
             _currentState = value;
             _animator.SetTrigger(Enum.GetName(typeof(State), value));
         }
@@ -74,9 +77,13 @@ public class MageEnemyController : MonoBehaviour
     void HandleIdle()
     {
         float distance = Vector3.Distance(transform.position, _player.position);
-        if (distance < detectionRange)
+        if (castRange < distance && distance < detectionRange)
         {
             currentState = State.Chase;
+        }
+        else if (distance <= castRange && Time.time >= lastCastTime + spellCooldown)
+        {
+            currentState = State.Attack;
         }
     }
 
@@ -86,43 +93,53 @@ public class MageEnemyController : MonoBehaviour
         agent.SetDestination(_player.position);
         FaceTarget();
 
+        if (agent.velocity.x > 0.1f)
+            transform.localScale = new Vector3(1, 1, 1);
+        else if (agent.velocity.x < -0.1f)
+            transform.localScale = new Vector3(-1, 1, 1);
+
         float distance = Vector3.Distance(transform.position, _player.position);
 
         if (distance <= castRange)
         {
-            currentState = State.Attack;
-            agent.isStopped = true;
-            agent.ResetPath();
+            if (Time.time >= lastCastTime + spellCooldown)
+                currentState = State.Attack;
+            else
+                currentState = State.Idle;
         }
-
-        if (distance > detectionRange * 1.5f)
+        else if (distance > detectionRange * 1.5f)
         {
             currentState = State.Idle;
+            agent.isStopped = true;
         }
     }
 
     void HandleAttack()
     {
-        FaceTarget();
-
-        float distance = Vector3.Distance(transform.position, _player.position);
-
-        if (distance > castRange)
-        {
-            currentState = State.Chase;
-            return;
-        }
-
         if (Time.time >= lastCastTime + spellCooldown)
         {
-            CastSpell();
             lastCastTime = Time.time;
+            agent.isStopped = true;
+
+            FaceTarget();
+            StartCoroutine(CastSpell());
         }
     }
 
-    void CastSpell()
+    IEnumerator CastSpell()
     {
-        Debug.Log("Cast Spell!");
+        //Debug.Log("Cast Spell!");
+        yield return new WaitForSeconds(spellLockTime);
+
+        float distance = Vector3.Distance(transform.position, _player.position);
+        if (distance > castRange)
+        {
+            currentState = State.Chase;
+        }
+        else
+        {
+            currentState = State.Idle;
+        }
     }
 
     void FaceTarget()

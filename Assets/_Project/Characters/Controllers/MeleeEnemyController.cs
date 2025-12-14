@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -8,6 +9,7 @@ public class MeleeEnemyController : MonoBehaviour
     public float detectionRange = 10f;
     public float attackRange = 2f;
     public float attackCooldown = 1.5f;
+    public float attackLockTime = 1f;
     public float rotationSpeed = 5f;
 
     private Transform _player;
@@ -33,6 +35,7 @@ public class MeleeEnemyController : MonoBehaviour
         {
             //if (_currentState == value)
             //    return;
+            //Debug.Log($"State changed to: {value}");
             _currentState = value;
             _animator.SetTrigger(Enum.GetName(typeof(State), value));
         }
@@ -71,9 +74,13 @@ public class MeleeEnemyController : MonoBehaviour
     void HandleIdle()
     {
         float distance = Vector3.Distance(transform.position, _player.position);
-        if (distance < detectionRange)
+        if (attackRange < distance && distance < detectionRange)
         {
             currentState = State.Chase;
+        }
+        else if (distance <= attackRange && Time.time > lastAttackTime + attackCooldown)
+        {
+            currentState = State.Attack;
         }
     }
 
@@ -92,7 +99,10 @@ public class MeleeEnemyController : MonoBehaviour
 
         if (distance <= attackRange)
         {
-            currentState = State.Attack;
+            if (Time.time > lastAttackTime + attackCooldown)
+                currentState = State.Attack;
+            else
+                currentState = State.Idle;
         }
         else if (distance > detectionRange * 1.5f)
         {
@@ -103,19 +113,13 @@ public class MeleeEnemyController : MonoBehaviour
 
     void HandleAttack()
     {
-        FaceTarget();
-        agent.isStopped = true;
-
         if (Time.time > lastAttackTime + attackCooldown)
         {
-            PerformAttack();
             lastAttackTime = Time.time;
-        }
+            agent.isStopped = true;
 
-        float distance = Vector3.Distance(transform.position, _player.position);
-        if (distance > attackRange)
-        {
-            currentState = State.Chase;
+            FaceTarget();
+            StartCoroutine(PerformAttack());
         }
     }
 
@@ -135,9 +139,20 @@ public class MeleeEnemyController : MonoBehaviour
         }
     }
 
-    void PerformAttack()
+    IEnumerator PerformAttack()
     {
-        Debug.Log("Attack performed!");
+        //Debug.Log("Attack performed!");
+        yield return new WaitForSeconds(attackLockTime);
+
+        float distance = Vector3.Distance(transform.position, _player.position);
+        if (distance > attackRange)
+        {
+            currentState = State.Chase;
+        }
+        else
+        {
+            currentState = State.Idle;
+        }
     }
 
     void OnDrawGizmosSelected()
