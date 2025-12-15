@@ -1467,6 +1467,7 @@ MonoBehaviour:
   spellLockTime: 3
   _animator: {fileID: 3665370042413254268}
   _spellPrefab: {fileID: 2988746138981046856, guid: 1a5402f19952c0743bf9bf8f4ca1ea53, type: 3}
+  health: {fileID: 7955384422602260560}
 --- !u!195 &8836453107327387465
 NavMeshAgent:
   m_ObjectHideFlags: 0

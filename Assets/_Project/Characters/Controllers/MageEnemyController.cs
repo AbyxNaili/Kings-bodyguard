@@ -22,6 +22,9 @@ public class MageEnemyController : MonoBehaviour
     [SerializeField]
     private GameObject _spellPrefab;
 
+    [SerializeField]
+    private Health health;
+
     private enum State
     {
         Idle,
@@ -53,6 +56,8 @@ public class MageEnemyController : MonoBehaviour
         agent.stoppingDistance = castRange - 1f;
 
         currentState = State.Idle;
+
+        health.Died += () => Destroy(gameObject);
     }
 
     void Awake()

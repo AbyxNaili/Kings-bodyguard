@@ -520,9 +520,17 @@ PrefabInstance:
     m_TransformParent: {fileID: 708035702987056667}
     m_Modifications:
     - target: {fileID: -8435658663263681326, guid: d0e05faeae6a98f4ca4694ac987dabcc, type: 3}
+      propertyPath: health
+      value: 
+      objectReference: {fileID: 521956795523002687}
+    - target: {fileID: -8435658663263681326, guid: d0e05faeae6a98f4ca4694ac987dabcc, type: 3}
       propertyPath: moveSpeed
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: -8435658663263681326, guid: d0e05faeae6a98f4ca4694ac987dabcc, type: 3}
+      propertyPath: hudDataSource
+      value: 
+      objectReference: {fileID: 11400000, guid: 16a32ac863021434abe5a4e87a3dc188, type: 2}
     - target: {fileID: -8435658663263681326, guid: d0e05faeae6a98f4ca4694ac987dabcc, type: 3}
       propertyPath: attackCooldown
       value: 2
@@ -2061,6 +2069,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 100
+  _currentHealth: 0
 --- !u!114 &4304606679404428121
 MonoBehaviour:
   m_ObjectHideFlags: 0

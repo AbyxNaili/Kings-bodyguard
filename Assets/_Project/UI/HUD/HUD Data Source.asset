@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0bd296c377c940746bf8835b81013551, type: 3}
   m_Name: HUD Data Source
   m_EditorClassIdentifier: Assembly-CSharp::HUDDataSource
-  healthFillLevel: 0
+  healthFillLevel: 1
   manaFillLevel: 0

@@ -22,6 +22,9 @@ public class MeleeEnemyController : MonoBehaviour
     [SerializeField]
     private Animator _weaponAnimator;
 
+    [SerializeField]
+    private Health health;
+
     private enum State
     {
         Idle,
@@ -51,6 +54,8 @@ public class MeleeEnemyController : MonoBehaviour
         agent.updateUpAxis = false;
 
         currentState = State.Idle;
+
+        health.Died += () => Destroy(gameObject);
     }
 
     void Awake()

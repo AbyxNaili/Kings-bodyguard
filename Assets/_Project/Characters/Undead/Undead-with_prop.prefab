@@ -3280,6 +3280,7 @@ MonoBehaviour:
   rotationSpeed: 5
   _animator: {fileID: 4106819417292693399}
   _weaponAnimator: {fileID: 6743843732049397569}
+  health: {fileID: 4220506416831050430}
 --- !u!195 &3614103229509201189
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -3329,6 +3330,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 100
+  _currentHealth: 0
 --- !u!1 &7733932233340084150
 GameObject:
   m_ObjectHideFlags: 0

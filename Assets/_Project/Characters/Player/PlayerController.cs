@@ -47,6 +47,12 @@ public class PlayerController : MonoBehaviour
     [SerializeField]
     private GameObject[] _spellPrefabs;
 
+    [SerializeField]
+    private Health health;
+
+    [SerializeField]
+    private HUDDataSource hudDataSource;
+
     private enum State
     {
         Idle,
@@ -90,6 +96,13 @@ public class PlayerController : MonoBehaviour
 
         _inputActions.Gameplay.Dash.performed += _ => TryDash();
         _inputActions.Gameplay.Parry.performed += _ => TryParry();
+    }
+
+    private void Start()
+    {
+        hudDataSource.healthFillLevel = (float)health.CurrentHealth / health.MaxHealth;
+        health.HealthChanged += (_) =>
+            hudDataSource.healthFillLevel = (float)health.CurrentHealth / health.MaxHealth;
     }
 
     private void OnEnable() => _inputActions.Enable();
