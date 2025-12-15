@@ -1,0 +1,91 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &1361329477716427229
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1290670619161852840, guid: ffb37b64b0200e74cb7eacbd03e7c8ba, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 1801106648869362818, guid: ffb37b64b0200e74cb7eacbd03e7c8ba, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 1873972077277984090, guid: ffb37b64b0200e74cb7eacbd03e7c8ba, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 4295942793740114837, guid: ffb37b64b0200e74cb7eacbd03e7c8ba, type: 3}
+      propertyPath: m_Name
+      value: Evil Fireball
+      objectReference: {fileID: 0}
+    - target: {fileID: 4295942793740114837, guid: ffb37b64b0200e74cb7eacbd03e7c8ba, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 5171632304944346691, guid: ffb37b64b0200e74cb7eacbd03e7c8ba, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 4a80fd23d950b434fa56c449411b2915, type: 2}
+    - target: {fileID: 6051478179949729174, guid: ffb37b64b0200e74cb7eacbd03e7c8ba, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d35d67d68d5081441aed08b42c11c12e, type: 2}
+    - target: {fileID: 6232351323392323698, guid: ffb37b64b0200e74cb7eacbd03e7c8ba, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 6870397371400620603, guid: ffb37b64b0200e74cb7eacbd03e7c8ba, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 8580294582954943191, guid: ffb37b64b0200e74cb7eacbd03e7c8ba, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8580294582954943191, guid: ffb37b64b0200e74cb7eacbd03e7c8ba, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8580294582954943191, guid: ffb37b64b0200e74cb7eacbd03e7c8ba, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8580294582954943191, guid: ffb37b64b0200e74cb7eacbd03e7c8ba, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8580294582954943191, guid: ffb37b64b0200e74cb7eacbd03e7c8ba, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8580294582954943191, guid: ffb37b64b0200e74cb7eacbd03e7c8ba, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8580294582954943191, guid: ffb37b64b0200e74cb7eacbd03e7c8ba, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8580294582954943191, guid: ffb37b64b0200e74cb7eacbd03e7c8ba, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8580294582954943191, guid: ffb37b64b0200e74cb7eacbd03e7c8ba, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8580294582954943191, guid: ffb37b64b0200e74cb7eacbd03e7c8ba, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ffb37b64b0200e74cb7eacbd03e7c8ba, type: 3}

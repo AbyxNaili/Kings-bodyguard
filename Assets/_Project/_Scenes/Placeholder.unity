@@ -562,6 +562,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: King
       objectReference: {fileID: 0}
+    - target: {fileID: 7704838053853310519, guid: 178ba6172cf6f06488dbcee74e8c3d9e, type: 3}
+      propertyPath: _spellPrefab
+      value: 
+      objectReference: {fileID: 2988746138981046856, guid: 1a5402f19952c0743bf9bf8f4ca1ea53, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

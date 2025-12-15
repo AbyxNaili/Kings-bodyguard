@@ -19,6 +19,9 @@ public class MageEnemyController : MonoBehaviour
     [SerializeField]
     private Animator _animator;
 
+    [SerializeField]
+    private GameObject _spellPrefab;
+
     private enum State
     {
         Idle,
@@ -129,7 +132,9 @@ public class MageEnemyController : MonoBehaviour
     IEnumerator CastSpell()
     {
         //Debug.Log("Cast Spell!");
-        yield return new WaitForSeconds(spellLockTime);
+        yield return new WaitForSeconds(2.0f);
+        Instantiate(_spellPrefab, transform.position + Vector3.up, transform.rotation);
+        yield return new WaitForSeconds(spellLockTime - 2.0f);
 
         float distance = Vector3.Distance(transform.position, _player.position);
         if (distance > castRange)
