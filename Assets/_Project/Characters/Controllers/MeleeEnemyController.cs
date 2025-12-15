@@ -19,6 +19,9 @@ public class MeleeEnemyController : MonoBehaviour
     [SerializeField]
     private Animator _animator;
 
+    [SerializeField]
+    private Animator _weaponAnimator;
+
     private enum State
     {
         Idle,
@@ -142,7 +145,10 @@ public class MeleeEnemyController : MonoBehaviour
     IEnumerator PerformAttack()
     {
         //Debug.Log("Attack performed!");
+        _weaponAnimator.SetBool("AttackActive", true); // Triggers the attack hitbox animation
         yield return new WaitForSeconds(attackLockTime);
+
+        _weaponAnimator.SetBool("AttackActive", false); // Stops the attack hitbox animation
 
         float distance = Vector3.Distance(transform.position, _player.position);
         if (distance > attackRange)

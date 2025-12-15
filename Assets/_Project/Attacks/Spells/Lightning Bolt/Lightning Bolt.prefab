@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4597256963879217213}
   - component: {fileID: 1647076959901606612}
   - component: {fileID: 4525804120700022494}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Particles
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4849,7 +4849,7 @@ GameObject:
   - component: {fileID: 8797990845614176752}
   - component: {fileID: 7182114954086793296}
   - component: {fileID: 3533776850030000058}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Hitbox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4904,6 +4904,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c1b4fe58f6145904eb8c813c4786c6f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hitbox
+  damageSource: {fileID: 3533776850030000058}
 --- !u!114 &3533776850030000058
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4928,7 +4929,8 @@ GameObject:
   - component: {fileID: 4372398069343778653}
   - component: {fileID: 1272136943774740707}
   - component: {fileID: 7732018560697862297}
-  m_Layer: 0
+  - component: {fileID: 7230072053106970680}
+  m_Layer: 8
   m_Name: Lightning Bolt
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4986,3 +4988,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dc89740e2b1920e4abc4aa2be8eb9299, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LightningBoltController
+--- !u!54 &7230072053106970680
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9210373048137800727}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0

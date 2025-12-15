@@ -42,6 +42,9 @@ public class PlayerController : MonoBehaviour
     private Animator _animator;
 
     [SerializeField]
+    private Animator _weaponAnimator;
+
+    [SerializeField]
     private GameObject[] _spellPrefabs;
 
     private enum State
@@ -207,9 +210,11 @@ public class PlayerController : MonoBehaviour
         if (dir != Vector3.zero)
             transform.forward = dir;
 
-        Debug.Log($"Boom! Cast Spell {spellId} in position {targetPos}");
-
-        Instantiate(_spellPrefabs[spellId - 1], targetPos, Quaternion.identity);
+        Instantiate(
+            _spellPrefabs[spellId - 1],
+            transform.position + Vector3.up,
+            transform.rotation
+        );
 
         _preparedSpellIndex = 0; // Reset Spell
 
@@ -302,6 +307,8 @@ public class PlayerController : MonoBehaviour
     private IEnumerator AttackRoutine()
     {
         currentState = State.Attack; // Triggers "Attack" animation
+        _weaponAnimator.SetTrigger("AttackTriggered"); // Triggers the attack hitbox animation
+
         _lastAttackTime = Time.time;
         Debug.Log("Swing Sword!");
 

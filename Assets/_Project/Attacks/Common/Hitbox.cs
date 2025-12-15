@@ -5,6 +5,8 @@ using UnityEngine;
 public class Hitbox : MonoBehaviour
 {
     #region Editor
+    [SerializeField]
+    private DamageSource damageSource;
     #endregion
     #region Events
 
@@ -24,9 +26,7 @@ public class Hitbox : MonoBehaviour
 
     public void OnEnable()
     {
-        var attacker = GetComponentInParent<DamageSource>();
-
-        if (attacker == null)
+        if (damageSource == null)
         {
             Debug.LogError(
                 "Hitbox without an attacker parent was enabled! Unable to get attack data."
@@ -34,7 +34,9 @@ public class Hitbox : MonoBehaviour
         }
         else
         {
-            AttackData = attacker.CurrentAttackData;
+            AttackData = damageSource.CurrentAttackData;
+            if (AttackData == null)
+                AttackData = damageSource.BaseAttackData;
         }
     }
 

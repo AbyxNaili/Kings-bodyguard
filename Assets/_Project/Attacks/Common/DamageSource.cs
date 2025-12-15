@@ -12,6 +12,7 @@ public class DamageSource : MonoBehaviour
 
     [SerializeField]
     private AttackData baseAttackData;
+    public AttackData BaseAttackData => baseAttackData;
 
     #endregion
     #region Private Values

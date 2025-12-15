@@ -44,7 +44,7 @@ public class Hurtbox : MonoBehaviour
         StartCoroutine(
             SetIgnoreAttack(
                 hitbox.AttackData,
-                2.0f // TODO: this should either be a reasonable number or come from somewhere
+                1.0f // TODO: this should either be a reasonable number or come from somewhere
             )
         );
     }

@@ -11,13 +11,13 @@ GameObject:
   - component: {fileID: 7828869717935611454}
   - component: {fileID: 7059386594149119646}
   - component: {fileID: 6051478179949729174}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Explosion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &7828869717935611454
 Transform:
   m_ObjectHideFlags: 0
@@ -4847,7 +4847,7 @@ GameObject:
   - component: {fileID: 5292005563769909700}
   - component: {fileID: 5760786153353719500}
   - component: {fileID: 5171632304944346691}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Motion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9681,7 +9681,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4781056100635408851}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Hitboxes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9718,7 +9718,7 @@ GameObject:
   - component: {fileID: 2140862461600693309}
   - component: {fileID: 730717420054008672}
   - component: {fileID: 4737975225499605822}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Fireball
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9803,7 +9803,7 @@ SphereCollider:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 704
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -9853,13 +9853,13 @@ GameObject:
   - component: {fileID: 760990533815116904}
   - component: {fileID: 9061878804885891873}
   - component: {fileID: 3565355023876939888}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Explosion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1559250656207382963
 Transform:
   m_ObjectHideFlags: 0
@@ -9887,6 +9887,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c1b4fe58f6145904eb8c813c4786c6f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hitbox
+  damageSource: {fileID: 3565355023876939888}
 --- !u!135 &9061878804885891873
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -9930,7 +9931,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3253717378546890257}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Particles
   m_TagString: Untagged
   m_Icon: {fileID: 0}
