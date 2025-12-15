@@ -27,7 +27,7 @@ public class Health : MonoBehaviour
     #endregion
     #region Private Values
 
-    public int _currentHealth;
+    private int _currentHealth;
     public int CurrentHealth
     {
         get => _currentHealth;
