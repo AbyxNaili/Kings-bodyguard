@@ -72,7 +72,7 @@ public class PlayerController : MonoBehaviour
         {
             if (_currentState == value)
                 return;
-            Debug.Log($"State changed to: {value}");
+            //Debug.Log($"State changed to: {value}");
 
             _currentState = value;
             _animator.SetTrigger(Enum.GetName(typeof(State), value));

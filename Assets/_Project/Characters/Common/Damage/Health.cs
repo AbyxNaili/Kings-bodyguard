@@ -41,7 +41,7 @@ public class Health : MonoBehaviour
 
             _currentHealth = newValue;
 
-            HealthChanged(delta);
+            HealthChanged(newValue);
             if (value <= 0)
                 Died();
         }

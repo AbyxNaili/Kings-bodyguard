@@ -49,13 +49,13 @@ public class MeleeEnemyController : MonoBehaviour
 
     void Start()
     {
-        agent = GetComponent<NavMeshAgent>();
+        agent = GetComponentInParent<NavMeshAgent>();
 
         agent.updateUpAxis = false;
 
         currentState = State.Idle;
 
-        health.Died += () => Destroy(gameObject);
+        health.Died += () => Destroy(transform.parent.gameObject);
     }
 
     void Awake()
@@ -81,7 +81,7 @@ public class MeleeEnemyController : MonoBehaviour
 
     void HandleIdle()
     {
-        float distance = Vector3.Distance(transform.position, _player.position);
+        float distance = Vector3.Distance(transform.parent.position, _player.position);
         if (attackRange < distance && distance < detectionRange)
         {
             currentState = State.Chase;
@@ -103,7 +103,7 @@ public class MeleeEnemyController : MonoBehaviour
         else if (agent.velocity.x < -0.1f)
             transform.localScale = new Vector3(-1, 1, 1);
 
-        float distance = Vector3.Distance(transform.position, _player.position);
+        float distance = Vector3.Distance(transform.parent.position, _player.position);
 
         if (distance <= attackRange)
         {
@@ -133,7 +133,7 @@ public class MeleeEnemyController : MonoBehaviour
 
     void FaceTarget()
     {
-        Vector3 direction = (_player.position - transform.position).normalized;
+        Vector3 direction = (_player.position - transform.parent.position).normalized;
         direction.y = 0;
 
         if (direction != Vector3.zero)
@@ -155,7 +155,7 @@ public class MeleeEnemyController : MonoBehaviour
 
         _weaponAnimator.SetBool("AttackActive", false); // Stops the attack hitbox animation
 
-        float distance = Vector3.Distance(transform.position, _player.position);
+        float distance = Vector3.Distance(transform.parent.position, _player.position);
         if (distance > attackRange)
         {
             currentState = State.Chase;
@@ -169,8 +169,8 @@ public class MeleeEnemyController : MonoBehaviour
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(transform.position, detectionRange);
+        Gizmos.DrawWireSphere(transform.parent.position, detectionRange);
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, attackRange);
+        Gizmos.DrawWireSphere(transform.parent.position, attackRange);
     }
 }

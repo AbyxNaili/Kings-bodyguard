@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
+using static UnityEditor.Experimental.GraphView.GraphView;
 
 public class MageEnemyController : MonoBehaviour
 {
@@ -49,7 +50,7 @@ public class MageEnemyController : MonoBehaviour
 
     void Start()
     {
-        agent = GetComponent<NavMeshAgent>();
+        agent = GetComponentInParent<NavMeshAgent>();
 
         agent.updateRotation = false;
         agent.updateUpAxis = false;
@@ -57,7 +58,7 @@ public class MageEnemyController : MonoBehaviour
 
         currentState = State.Idle;
 
-        health.Died += () => Destroy(gameObject);
+        health.Died += () => Destroy(transform.parent.gameObject);
     }
 
     void Awake()
@@ -84,7 +85,7 @@ public class MageEnemyController : MonoBehaviour
 
     void HandleIdle()
     {
-        float distance = Vector3.Distance(transform.position, _player.position);
+        float distance = Vector3.Distance(transform.parent.position, _player.position);
         if (castRange < distance && distance < detectionRange)
         {
             currentState = State.Chase;
@@ -92,6 +93,10 @@ public class MageEnemyController : MonoBehaviour
         else if (distance <= castRange && Time.time >= lastCastTime + spellCooldown)
         {
             currentState = State.Attack;
+        }
+        else if (distance < detectionRange)
+        {
+            FaceTarget();
         }
     }
 
@@ -106,7 +111,7 @@ public class MageEnemyController : MonoBehaviour
         else if (agent.velocity.x < -0.1f)
             transform.localScale = new Vector3(-1, 1, 1);
 
-        float distance = Vector3.Distance(transform.position, _player.position);
+        float distance = Vector3.Distance(transform.parent.position, _player.position);
 
         if (distance <= castRange)
         {
@@ -129,19 +134,18 @@ public class MageEnemyController : MonoBehaviour
             lastCastTime = Time.time;
             agent.isStopped = true;
 
-            FaceTarget();
             StartCoroutine(CastSpell());
         }
     }
 
     IEnumerator CastSpell()
     {
-        //Debug.Log("Cast Spell!");
         yield return new WaitForSeconds(2.0f);
-        Instantiate(_spellPrefab, transform.position + Vector3.up, transform.rotation);
+        FaceTargetInstantly();
+        Instantiate(_spellPrefab, transform.parent.position + Vector3.up, transform.rotation);
         yield return new WaitForSeconds(spellLockTime - 2.0f);
 
-        float distance = Vector3.Distance(transform.position, _player.position);
+        float distance = Vector3.Distance(transform.parent.position, _player.position);
         if (distance > castRange)
         {
             currentState = State.Chase;
@@ -152,14 +156,26 @@ public class MageEnemyController : MonoBehaviour
         }
     }
 
+    void FaceTargetInstantly()
+    {
+        Vector3 direction = (_player.position - transform.parent.position).normalized;
+        direction.y = 0;
+
+        if (direction != Vector3.zero)
+        {
+            transform.rotation = Quaternion.LookRotation(direction);
+        }
+    }
+
     void FaceTarget()
     {
-        Vector3 direction = (_player.position - transform.position).normalized;
+        Vector3 direction = (_player.position - transform.parent.position).normalized;
         direction.y = 0;
 
         if (direction != Vector3.zero)
         {
             Quaternion lookRotation = Quaternion.LookRotation(direction);
+
             transform.rotation = Quaternion.Slerp(
                 transform.rotation,
                 lookRotation,
@@ -171,8 +187,8 @@ public class MageEnemyController : MonoBehaviour
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(transform.position, detectionRange);
+        Gizmos.DrawWireSphere(transform.parent.position, detectionRange);
         Gizmos.color = Color.cyan;
-        Gizmos.DrawWireSphere(transform.position, castRange);
+        Gizmos.DrawWireSphere(transform.parent.position, castRange);
     }
 }
