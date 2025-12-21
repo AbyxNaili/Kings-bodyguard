@@ -28,8 +28,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2160848351234972126}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.38268343, y: -0.000000019413543, z: 0.0000000080413525, w: 0.92387956}
-  m_LocalPosition: {x: 0.00000029716966, y: 7.071068, z: -7.071068}
+  m_LocalRotation: {x: 0.5, y: 0, z: 0, w: 0.8660254}
+  m_LocalPosition: {x: 0, y: 12.99038, z: -7.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -181,6 +181,7 @@ GameObject:
   - component: {fileID: 7396818778273119812}
   - component: {fileID: 3274618792579932790}
   - component: {fileID: 1414834866937176094}
+  - component: {fileID: 5003176044206667249}
   m_Layer: 0
   m_Name: CinemachineCamera
   m_TagString: Untagged
@@ -196,13 +197,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3293332323867857443}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.38268343, y: -0.000000019413543, z: 0.0000000080413525, w: 0.92387956}
-  m_LocalPosition: {x: 0.00000029716966, y: 7.071068, z: -7.071068}
+  m_LocalRotation: {x: 0.5, y: -0, z: -0, w: 0.8660254}
+  m_LocalPosition: {x: 0, y: 8.660254, z: -5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 708035702987056667}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 60, y: 0, z: 0}
 --- !u!114 &3274618792579932790
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -277,6 +278,21 @@ MonoBehaviour:
     Time: 0
     Smoothing: 0
     IgnoreY: 0
+--- !u!114 &5003176044206667249
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3293332323867857443}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44d70cc20219cd84593f67d248eafe36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCameraOffset
+  Offset: {x: 0, y: 0, z: -5}
+  ApplyAfter: 1
+  PreserveComposition: 0
 --- !u!1 &3890546914735606061
 GameObject:
   m_ObjectHideFlags: 0
@@ -2069,7 +2085,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 100
-  _currentHealth: 0
 --- !u!114 &4304606679404428121
 MonoBehaviour:
   m_ObjectHideFlags: 0
