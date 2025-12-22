@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d63a2d23ea095014680511afadca3f3b, type: 3}
   m_Name: SwordAttackData
   m_EditorClassIdentifier: Assembly-CSharp::AttackData
-  damage: 5
+  damage: 15
   knockback: 0
   attackName: Sword Slash
   attackId: 0

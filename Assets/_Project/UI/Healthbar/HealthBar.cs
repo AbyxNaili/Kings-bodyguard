@@ -58,7 +58,7 @@ public class HealthBar : MonoBehaviour
 
     void Update()
     {
-        if (ghostBar.fillAmount > targetFillAmount)
+        if (ghostBar.fillAmount > (targetFillAmount + 0.02f))
         {
             ghostDelayTimer += Time.deltaTime;
 
