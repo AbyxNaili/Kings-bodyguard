@@ -89,6 +89,14 @@ public class PlayerController : MonoBehaviour
         _inputActions.Gameplay.SetSpell3.performed += _ => PrepareSpell(3);
         _inputActions.Gameplay.Cancel.performed += _ => CancelSpell();
 
+        _inputActions.Gameplay.DebugMusic.performed += _ =>
+        {
+            if (MusicManager.Instance.currentState == MusicState.Battle)
+                MusicManager.Instance.SwitchToCasual();
+            else
+                MusicManager.Instance.SwitchToBattle();
+        };
+
         _inputActions.Gameplay.Attack.performed += _ => HandleLeftClick();
 
         _inputActions.Gameplay.Move.performed += ctx => _moveInput = ctx.ReadValue<Vector2>();
