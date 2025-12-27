@@ -22,8 +22,8 @@
 | Add dash with parry and fix camera follow | Dominik Masár | 4 |
 | Add spellcasting and attack | Dominik Masár | 2 |
 | Connect code with animations | Dominik Masár | 2 |
-| Add player and enemy models | Lilian Skybů | - |
-| Add animations to enemy/player states | Lilian Skybů | - |
+| Add player and enemy models | Lilian Skybů | 2 |
+| Add animations to enemy/player states | Lilian Skybů | 6 |
 | Add spells | Ivan Kushpel | - |
 
 ## Week of December 15, 2025 - December 21, 2025
