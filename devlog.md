@@ -30,8 +30,7 @@
 
 | Task | Author | Hours |
 |---|---|---|
-| Add arena | Ivan Kushpel | - |
-| Add mage enemy fireball | - |
+| Add arena with mage enemy fireball | Ivan Kushpel | - |
 | Connect damage system to animations | Ivan Kushpel | - |
 | Add enemy health bars | Dominik Masár | 4 |
 
