@@ -3045,6 +3045,8 @@ MonoBehaviour:
   attackLockTime: 1
   rotationSpeed: 5
   _animator: {fileID: 3588240740487822706}
+  _weaponAnimator: {fileID: 0}
+  health: {fileID: 0}
 --- !u!195 &2170029346230381548
 NavMeshAgent:
   m_ObjectHideFlags: 0
