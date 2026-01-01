@@ -45,6 +45,11 @@ public class Hitbox : MonoBehaviour
         if (!other.TryGetComponent<Hurtbox>(out var hurtbox))
             return;
 
+        if (damageSource != null)
+        {
+            damageSource.OnHit();
+        }
+
         // TODO: only call this if the hit actually goes through?
         // It is confusing to have 2 different components register hits
         Hit(hurtbox);

@@ -12,6 +12,10 @@ public class AttackData : ScriptableObject
     [Range(0, 1)]
     public float knockback;
 
+    [Header("Audio")]
+    public AudioClip swingSound;
+    public AudioClip hitSound;
+
     [Tooltip("Used to differentiate different attacks for invulnerability frame purposes.")]
     public string attackName;
 

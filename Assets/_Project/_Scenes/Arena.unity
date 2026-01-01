@@ -1538,34 +1538,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2913990668943754003, guid: 8c286417f8a5a2d458ac4e1288ddabfc, type: 3}
-      propertyPath: moveSpeed
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 5470566216297139633, guid: 8c286417f8a5a2d458ac4e1288ddabfc, type: 3}
-      propertyPath: stepClips.Array.size
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5470566216297139633, guid: 8c286417f8a5a2d458ac4e1288ddabfc, type: 3}
-      propertyPath: 'stepClips.Array.data[0]'
-      value: 
-      objectReference: {fileID: 8300000, guid: 2ca05de1e7778de4fb4907a14b04e838, type: 3}
-    - target: {fileID: 5470566216297139633, guid: 8c286417f8a5a2d458ac4e1288ddabfc, type: 3}
-      propertyPath: 'stepClips.Array.data[1]'
-      value: 
-      objectReference: {fileID: 8300000, guid: 36c06f5b3a1f1a640a5cb0d8a03c57ca, type: 3}
-    - target: {fileID: 5470566216297139633, guid: 8c286417f8a5a2d458ac4e1288ddabfc, type: 3}
-      propertyPath: 'stepClips.Array.data[2]'
-      value: 
-      objectReference: {fileID: 8300000, guid: b5b1d52244e85224ebf6bcff76026ab8, type: 3}
-    - target: {fileID: 5470566216297139633, guid: 8c286417f8a5a2d458ac4e1288ddabfc, type: 3}
-      propertyPath: 'stepClips.Array.data[3]'
-      value: 
-      objectReference: {fileID: 8300000, guid: d9896b621457e5b4ba8ef7fe26c4a5bd, type: 3}
-    - target: {fileID: 5470566216297139633, guid: 8c286417f8a5a2d458ac4e1288ddabfc, type: 3}
-      propertyPath: 'stepClips.Array.data[4]'
-      value: 
-      objectReference: {fileID: 8300000, guid: d6aaf4f127eff3840819ddfddb7fdb3c, type: 3}
     - target: {fileID: 8524977399089773028, guid: 8c286417f8a5a2d458ac4e1288ddabfc, type: 3}
       propertyPath: m_Name
       value: PlayerContainer

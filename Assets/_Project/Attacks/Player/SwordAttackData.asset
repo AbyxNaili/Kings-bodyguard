@@ -14,5 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AttackData
   damage: 15
   knockback: 0
+  swingSound: {fileID: 8300000, guid: 61144bc15b9071a498b3fb146a168fa7, type: 3}
+  hitSound: {fileID: 8300000, guid: dfdea10d891da8249852426d25ad2962, type: 3}
   attackName: Sword Slash
   attackId: 0

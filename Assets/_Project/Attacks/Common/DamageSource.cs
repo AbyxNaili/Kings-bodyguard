@@ -14,10 +14,14 @@ public class DamageSource : MonoBehaviour
     private AttackData baseAttackData;
     public AttackData BaseAttackData => baseAttackData;
 
+    [SerializeField]
+    private AudioSource audioSource;
+
     #endregion
     #region Private Values
 
     public AttackData CurrentAttackData { get; private set; }
+    private bool hasHit;
 
     #endregion
     #region Unity Messages
@@ -30,6 +34,27 @@ public class DamageSource : MonoBehaviour
 
         // Update the global offset
         attackIdOffset++;
+
+        hasHit = false;
+        if (audioSource != null && baseAttackData.swingSound != null)
+        {
+            audioSource.PlayOneShot(baseAttackData.swingSound);
+        }
+    }
+
+    #endregion
+    #region Public Methods
+
+    public void OnHit()
+    {
+        if (hasHit)
+            return;
+
+        hasHit = true;
+        if (baseAttackData.hitSound != null)
+        {
+            AudioSource.PlayClipAtPoint(baseAttackData.hitSound, transform.position);
+        }
     }
 
     #endregion
