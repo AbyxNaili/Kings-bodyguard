@@ -231,11 +231,15 @@ public class PlayerController : MonoBehaviour
         if (dir != Vector3.zero)
             transform.forward = dir;
 
-        Instantiate(
+        var spellInstance = Instantiate(
             _spellPrefabs[spellId - 1],
             transform.position + Vector3.up,
             transform.rotation
         );
+        if (spellInstance.TryGetComponent(out FollowParent followScript))
+        {
+            followScript.Initialize(transform);
+        }
 
         _preparedSpellIndex = 0; // Reset Spell
 
