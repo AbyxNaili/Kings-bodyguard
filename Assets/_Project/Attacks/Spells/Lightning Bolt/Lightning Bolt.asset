@@ -12,7 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d63a2d23ea095014680511afadca3f3b, type: 3}
   m_Name: Lightning Bolt
   m_EditorClassIdentifier: Assembly-CSharp::AttackData
-  damage: 3
+  damage: 10
   knockback: 2
+  swingSound: {fileID: 8300000, guid: 0bb2c943095227144a42811955a6b1e4, type: 3}
+  hitSound: {fileID: 0}
   attackName: Lightning Bolt
   attackId: 0

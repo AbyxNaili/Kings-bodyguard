@@ -2589,7 +2589,7 @@ MonoBehaviour:
   _weaponAnimator: {fileID: 2669659607121663321}
   _spellPrefabs:
   - {fileID: 4295942793740114837, guid: ffb37b64b0200e74cb7eacbd03e7c8ba, type: 3}
-  - {fileID: 9210373048137800727, guid: 48215233fd328ec488ddad924c4b8073, type: 3}
+  - {fileID: 9210373048137800727, guid: 6781ba7ec8bd96a4b8626c7914bb0fbf, type: 3}
   - {fileID: 163436335062173369, guid: eb06ea243f4f4474f8456dc95b33b501, type: 3}
   health: {fileID: 2687860119155544602}
   hudDataSource: {fileID: 11400000, guid: 16a32ac863021434abe5a4e87a3dc188, type: 2}
