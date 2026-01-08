@@ -14,8 +14,31 @@ public class DamageSource : MonoBehaviour
     private AttackData baseAttackData;
     public AttackData BaseAttackData => baseAttackData;
 
+    [Header("Audio Source")]
     [SerializeField]
     private AudioSource audioSource;
+
+    [SerializeField, Range(0.1f, 2f)]
+    private float originalPitch = 1.0f;
+
+    [SerializeField, Range(0.1f, 2f)]
+    private float originalVolume = 1.0f;
+
+    [Header("Sound Variation")]
+    [SerializeField]
+    private bool variateSwingSound;
+
+    [SerializeField, Range(0.1f, 2f)]
+    private float minPitch = 0.85f;
+
+    [SerializeField, Range(0.1f, 2f)]
+    private float maxPitch = 1.15f;
+
+    [SerializeField, Range(0f, 1f)]
+    private float minVolume = 0.8f;
+
+    [SerializeField, Range(0f, 1f)]
+    private float maxVolume = 1.0f;
 
     #endregion
     #region Private Values
@@ -28,6 +51,9 @@ public class DamageSource : MonoBehaviour
 
     public void OnEnable()
     {
+        audioSource.volume = originalVolume;
+        audioSource.pitch = originalPitch;
+
         // Create a new attack instance
         CurrentAttackData = Instantiate(baseAttackData);
         CurrentAttackData.attackId = attackIdOffset;
@@ -38,7 +64,18 @@ public class DamageSource : MonoBehaviour
         hasHit = false;
         if (audioSource != null && baseAttackData.swingSound != null)
         {
-            audioSource.PlayOneShot(baseAttackData.swingSound);
+            if (variateSwingSound)
+            {
+                audioSource.volume = Random.Range(minVolume, maxVolume);
+                audioSource.pitch = Random.Range(minPitch, maxPitch);
+                audioSource.PlayOneShot(baseAttackData.swingSound);
+                //audioSource.volume = originalVolume;
+                //audioSource.pitch = originalPitch;
+            }
+            else
+            {
+                audioSource.PlayOneShot(baseAttackData.swingSound);
+            }
         }
     }
 

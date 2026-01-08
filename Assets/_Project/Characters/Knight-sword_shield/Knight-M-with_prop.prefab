@@ -839,6 +839,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DamageSource
   baseAttackData: {fileID: 11400000, guid: e1ce25fd79566fd479df07dba566bccf, type: 2}
   audioSource: {fileID: 1883677660675558409}
+  originalPitch: 1
+  originalVolume: 1
+  variateSwingSound: 1
+  minPitch: 0.6
+  maxPitch: 1.5
+  minVolume: 0.8
+  maxVolume: 1
 --- !u!82 &1883677660675558409
 AudioSource:
   m_ObjectHideFlags: 0

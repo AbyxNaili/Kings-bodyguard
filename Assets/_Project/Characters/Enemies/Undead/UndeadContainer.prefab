@@ -170,6 +170,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6531285328893150299}
     m_Modifications:
+    - target: {fileID: 2530869340250908235, guid: d32d5c4ebf870a244950fff6480e990f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.13006115
+      objectReference: {fileID: 0}
+    - target: {fileID: 3323535240235108650, guid: d32d5c4ebf870a244950fff6480e990f, type: 3}
+      propertyPath: maxPitch
+      value: 1.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3323535240235108650, guid: d32d5c4ebf870a244950fff6480e990f, type: 3}
+      propertyPath: minPitch
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3323535240235108650, guid: d32d5c4ebf870a244950fff6480e990f, type: 3}
+      propertyPath: variateSwingSound
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4270330266398260326, guid: d32d5c4ebf870a244950fff6480e990f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.15014935
+      objectReference: {fileID: 0}
     - target: {fileID: 5480895959794669374, guid: d32d5c4ebf870a244950fff6480e990f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
