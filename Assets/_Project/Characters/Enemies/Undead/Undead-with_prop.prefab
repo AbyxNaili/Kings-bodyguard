@@ -783,6 +783,7 @@ GameObject:
   - component: {fileID: 7583085675343556095}
   - component: {fileID: 6743843732049397569}
   - component: {fileID: 3323535240235108650}
+  - component: {fileID: 8682917440435561719}
   m_Layer: 0
   m_Name: DaggerHitboxes
   m_TagString: Untagged
@@ -836,12 +837,110 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2025979661824500907}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 028086df52f18ae46935cf48e9d76406, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageSource
   baseAttackData: {fileID: 11400000, guid: d9a895954e79a704ab2a27e4e24a4fba, type: 2}
+  audioSource: {fileID: 8682917440435561719}
+--- !u!82 &8682917440435561719
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2025979661824500907}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: -6889693517228608283, guid: 2242130d0ce1c944eba9f79953adc267, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &2066387021487660616
 GameObject:
   m_ObjectHideFlags: 0
@@ -1061,7 +1160,7 @@ Transform:
   m_GameObject: {fileID: 2469391376508141104}
   serializedVersion: 2
   m_LocalRotation: {x: -0.70435023, y: -0.0013747974, z: 0.709851, w: -0.0006621945}
-  m_LocalPosition: {x: 1.1639853, y: 1.6852028, z: -0.13006115}
+  m_LocalPosition: {x: 1.1639853, y: 1.6852028, z: -0.13006069}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2590,7 +2689,7 @@ Transform:
   m_GameObject: {fileID: 6376139081263258899}
   serializedVersion: 2
   m_LocalRotation: {x: 0.0013568101, y: 0.7043506, z: -0.00065041456, w: 0.7098507}
-  m_LocalPosition: {x: -1.1738558, y: 1.6742465, z: -0.15014935}
+  m_LocalPosition: {x: -1.1738558, y: 1.6742465, z: -0.15014894}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3294,6 +3393,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DamageHandler
   hurtbox: {fileID: 7416384342197166244}
   health: {fileID: 4220506416831050430}
+  Invincible: 0
 --- !u!114 &4220506416831050430
 MonoBehaviour:
   m_ObjectHideFlags: 0

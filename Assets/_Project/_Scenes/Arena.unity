@@ -1330,6 +1330,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -0.15014887
       objectReference: {fileID: 0}
+    - target: {fileID: 6152543191446036561, guid: 914f5bcc55954974fbdc929f7ebbd678, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6368895398802771760, guid: 914f5bcc55954974fbdc929f7ebbd678, type: 3}
       propertyPath: m_LocalPosition.z
       value: -0.13006067
@@ -1537,6 +1541,18 @@ PrefabInstance:
     - target: {fileID: 708035702987056667, guid: 8c286417f8a5a2d458ac4e1288ddabfc, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3879636195978662808, guid: 8c286417f8a5a2d458ac4e1288ddabfc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -7.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4788388520725634519, guid: 8c286417f8a5a2d458ac4e1288ddabfc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.049999207
+      objectReference: {fileID: 0}
+    - target: {fileID: 4788388520725634519, guid: 8c286417f8a5a2d458ac4e1288ddabfc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.36800003
       objectReference: {fileID: 0}
     - target: {fileID: 8524977399089773028, guid: 8c286417f8a5a2d458ac4e1288ddabfc, type: 3}
       propertyPath: m_Name
@@ -1862,6 +1878,14 @@ PrefabInstance:
     - target: {fileID: 1583714540745325974, guid: 914f5bcc55954974fbdc929f7ebbd678, type: 3}
       propertyPath: m_Name
       value: UndeadContainer
+      objectReference: {fileID: 0}
+    - target: {fileID: 4629394885404988701, guid: 914f5bcc55954974fbdc929f7ebbd678, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.15014935
+      objectReference: {fileID: 0}
+    - target: {fileID: 6368895398802771760, guid: 914f5bcc55954974fbdc929f7ebbd678, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.13006115
       objectReference: {fileID: 0}
     - target: {fileID: 6531285328893150299, guid: 914f5bcc55954974fbdc929f7ebbd678, type: 3}
       propertyPath: m_LocalPosition.x

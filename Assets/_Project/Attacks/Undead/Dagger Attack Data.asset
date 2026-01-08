@@ -12,7 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d63a2d23ea095014680511afadca3f3b, type: 3}
   m_Name: Dagger Attack Data
   m_EditorClassIdentifier: Assembly-CSharp::AttackData
-  damage: 2
+  damage: 10
   knockback: 2
+  swingSound: {fileID: 8300000, guid: 61144bc15b9071a498b3fb146a168fa7, type: 3}
+  hitSound: {fileID: 8300000, guid: e82b9a3b89c98b149b8db3646bb58e0c, type: 3}
   attackName: Dagger Attacl
   attackId: 0
