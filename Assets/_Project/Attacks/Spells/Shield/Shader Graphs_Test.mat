@@ -61,7 +61,7 @@ Material:
     - _Cull: 2
     - _DstBlend: 10
     - _DstBlendAlpha: 10
-    - _FresnelPower: 2
+    - _FresnelPower: 3
     - _QueueControl: 0
     - _QueueOffset: 0
     - _SrcBlend: 5

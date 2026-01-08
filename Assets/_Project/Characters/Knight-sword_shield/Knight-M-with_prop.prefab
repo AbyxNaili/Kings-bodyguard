@@ -736,7 +736,7 @@ Transform:
   m_GameObject: {fileID: 2016337846009246369}
   serializedVersion: 2
   m_LocalRotation: {x: -0.38046637, y: -0.43674576, z: -0.21103932, w: 0.787376}
-  m_LocalPosition: {x: 0.049999207, y: 1.4000003, z: 0.368}
+  m_LocalPosition: {x: 0.049999237, y: 1.4000003, z: 0.368}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2574,11 +2574,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   moveSpeed: 3
   rotationSpeed: 700
-  dashSpeed: 10
+  dashSpeed: 25
   dashDuration: 0.2
-  dashCooldown: 5
-  parryDuration: 0.3
-  parryCooldown: 1
+  dashCooldown: 2
+  visuals: {fileID: 6780576660708067464}
+  dashInParticle: {fileID: 6827774784998596674, guid: 05d6a1b7d15e7e74d91d5806f79350dc, type: 3}
+  dashOutParticle: {fileID: 6827774784998596674, guid: cec34d16a3b641a48801e6353b557715, type: 3}
   attackLockTime: 1
   attackCooldown: 2
   castLockTime: 0.5
@@ -2590,7 +2591,7 @@ MonoBehaviour:
   _spellPrefabs:
   - {fileID: 4295942793740114837, guid: ffb37b64b0200e74cb7eacbd03e7c8ba, type: 3}
   - {fileID: 9210373048137800727, guid: 6781ba7ec8bd96a4b8626c7914bb0fbf, type: 3}
-  - {fileID: 163436335062173369, guid: eb06ea243f4f4474f8456dc95b33b501, type: 3}
+  - {fileID: 3901327751389241782, guid: 96fdcb0de7d300c4298779c8f1dfd21b, type: 3}
   health: {fileID: 2687860119155544602}
   hudDataSource: {fileID: 11400000, guid: 16a32ac863021434abe5a4e87a3dc188, type: 2}
 --- !u!54 &1739124394139745244

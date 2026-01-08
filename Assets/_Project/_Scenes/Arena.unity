@@ -1538,18 +1538,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2913990668943754003, guid: 8c286417f8a5a2d458ac4e1288ddabfc, type: 3}
-      propertyPath: '_spellPrefabs.Array.data[2]'
-      value: 
-      objectReference: {fileID: 3901327751389241782, guid: 96fdcb0de7d300c4298779c8f1dfd21b, type: 3}
-    - target: {fileID: 3879636195978662808, guid: 8c286417f8a5a2d458ac4e1288ddabfc, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -7.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 4788388520725634519, guid: 8c286417f8a5a2d458ac4e1288ddabfc, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0.36800003
-      objectReference: {fileID: 0}
     - target: {fileID: 8524977399089773028, guid: 8c286417f8a5a2d458ac4e1288ddabfc, type: 3}
       propertyPath: m_Name
       value: PlayerContainer

@@ -2,10 +2,21 @@ using UnityEngine;
 
 public class FollowParent : MonoBehaviour
 {
-    public void Initialize(Transform parentTransform)
+    private Transform _targetToFollow;
+
+    public void Initialize(Transform targetTransform)
     {
-        transform.SetParent(parentTransform);
-        //transform.localPosition = Vector3.zero; // Center on player
-        transform.localRotation = Quaternion.identity;
+        _targetToFollow = targetTransform;
+    }
+
+    void LateUpdate()
+    {
+        if (_targetToFollow == null)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        transform.position = _targetToFollow.position + new Vector3(0, 1, 0);
     }
 }

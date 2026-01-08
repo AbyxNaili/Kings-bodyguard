@@ -14,10 +14,13 @@ public class PlayerController : MonoBehaviour
     public float dashSpeed = 25f;
     public float dashDuration = 0.2f;
     public float dashCooldown = 0.5f;
+    public GameObject visuals;
+    public GameObject dashInParticle;
+    public GameObject dashOutParticle;
 
-    [Header("Parry Settings")]
-    public float parryDuration = 0.3f;
-    public float parryCooldown = 1.0f;
+    //[Header("Parry Settings")]
+    //public float parryDuration = 0.3f;
+    //public float parryCooldown = 1.0f;
 
     [Header("Attack Settings")]
     public float attackLockTime = 1f; // Time stuck in Attack animation
@@ -60,7 +63,6 @@ public class PlayerController : MonoBehaviour
         Attack,
         Cast,
         Dash,
-        Parry,
     }
 
     private State _currentState;
@@ -103,7 +105,7 @@ public class PlayerController : MonoBehaviour
         _inputActions.Gameplay.Move.canceled += ctx => _moveInput = Vector2.zero;
 
         _inputActions.Gameplay.Dash.performed += _ => TryDash();
-        _inputActions.Gameplay.Parry.performed += _ => TryParry();
+        //_inputActions.Gameplay.Parry.performed += _ => TryParry();
     }
 
     private void Start()
@@ -129,7 +131,6 @@ public class PlayerController : MonoBehaviour
 
             case State.Attack:
             case State.Cast:
-            case State.Parry:
                 ApplyGravity();
                 break;
 
@@ -138,17 +139,12 @@ public class PlayerController : MonoBehaviour
         }
 
         if (currentState == State.Dash) { }
-        else if (currentState == State.Parry)
-        {
-            ApplyGravity();
-        }
         else
         {
             HandleMovement();
             HandleRotation();
             ApplyGravity();
         }
-        Console.WriteLine(currentState);
     }
 
     private void HandleMovement()
@@ -241,7 +237,7 @@ public class PlayerController : MonoBehaviour
             followScript.Initialize(transform);
         }
 
-        _preparedSpellIndex = 0; // Reset Spell
+        _preparedSpellIndex = 0;
 
         yield return new WaitForSeconds(castLockTime);
 
@@ -254,11 +250,7 @@ public class PlayerController : MonoBehaviour
 
     private void TryDash()
     {
-        if (
-            Time.time < _lastDashTime + dashCooldown
-            || currentState == State.Dash
-            || currentState == State.Parry
-        )
+        if (Time.time < _lastDashTime + dashCooldown || currentState == State.Dash)
             return;
 
         StartCoroutine(DashRoutine());
@@ -268,6 +260,10 @@ public class PlayerController : MonoBehaviour
     {
         currentState = State.Dash;
         _lastDashTime = Time.time;
+        if (dashInParticle != null)
+            Instantiate(dashInParticle, transform.position + Vector3.up, Quaternion.identity);
+        if (visuals != null)
+            visuals.SetActive(false);
 
         Vector3 dashDir;
 
@@ -289,18 +285,23 @@ public class PlayerController : MonoBehaviour
             yield return null;
         }
 
+        if (dashOutParticle != null)
+            Instantiate(dashOutParticle, transform.position + Vector3.up, Quaternion.identity);
+        if (visuals != null)
+            visuals.SetActive(true);
+
         currentState = State.Idle;
     }
 
     #endregion
 
     #region Parry
-
+    /*
     private void TryParry()
     {
         if (
             Time.time < _lastParryTime + parryCooldown
-            || currentState == State.Parry
+            //|| currentState == State.Parry
             || currentState == State.Dash
         )
             return;
@@ -310,7 +311,7 @@ public class PlayerController : MonoBehaviour
 
     private IEnumerator ParryRoutine()
     {
-        currentState = State.Parry;
+        //currentState = State.Parry;
         _lastParryTime = Time.time;
 
         yield return new WaitForSeconds(parryDuration);
@@ -318,8 +319,8 @@ public class PlayerController : MonoBehaviour
         currentState = State.Idle;
     }
 
+    */
     #endregion
-
     #region Attack
 
     private void TryAttack()
