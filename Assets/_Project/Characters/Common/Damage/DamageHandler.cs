@@ -13,6 +13,8 @@ public class DamageHandler : MonoBehaviour
     [Tooltip("Health to deal damage to.")]
     private Health health;
 
+    public bool Invincible = false;
+
     #endregion
     #region Unity Messages
 
@@ -21,10 +23,10 @@ public class DamageHandler : MonoBehaviour
         if (hurtbox != null)
             hurtbox.Hit += OnHit;
         else
-            Debug.LogWarning("No hurtbox assigned!");
+            Debug.LogError("No hurtbox assigned!");
 
         if (health == null)
-            Debug.LogWarning("No health component assigned!");
+            Debug.LogError("No health component assigned!");
     }
 
     #endregion
@@ -34,7 +36,8 @@ public class DamageHandler : MonoBehaviour
     {
         // ! TODO: invulnerability checks, damage mitigation/resistance checks, etc.
         // ! TODO: knockback?
-        health.Damage(hitbox.AttackData.damage);
+        if (!Invincible)
+            health.Damage(hitbox.AttackData.damage);
     }
 
     #endregion

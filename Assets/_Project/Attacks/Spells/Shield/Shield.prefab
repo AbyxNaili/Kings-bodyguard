@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 4499669292650499837}
   - component: {fileID: 6821883987350447301}
-  - component: {fileID: 8004809098102004470}
   - component: {fileID: 8869252068229727552}
   - component: {fileID: 8981281347605549572}
   - component: {fileID: -7962482817387995583}
@@ -49,28 +48,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 413f1b8bfd525c249ba8a6afb92a57ce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShieldController
---- !u!95 &8004809098102004470
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3901327751389241782}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 2223c40f51486b4479912e8601431cf7, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
+  baseDuration: 10
+  upgradeMultiplier: 1
 --- !u!114 &8869252068229727552
 MonoBehaviour:
   m_ObjectHideFlags: 0

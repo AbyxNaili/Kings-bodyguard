@@ -2594,6 +2594,8 @@ MonoBehaviour:
   - {fileID: 3901327751389241782, guid: 96fdcb0de7d300c4298779c8f1dfd21b, type: 3}
   health: {fileID: 2687860119155544602}
   hudDataSource: {fileID: 11400000, guid: 16a32ac863021434abe5a4e87a3dc188, type: 2}
+  damageHandler: {fileID: 1475417663815160132}
+  hurtbox: {fileID: 6661379001980378269}
 --- !u!54 &1739124394139745244
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2648,6 +2650,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DamageHandler
   hurtbox: {fileID: 6661379001980378269}
   health: {fileID: 2687860119155544602}
+  Invincible: 0
 --- !u!114 &2242714371459861869
 MonoBehaviour:
   m_ObjectHideFlags: 0

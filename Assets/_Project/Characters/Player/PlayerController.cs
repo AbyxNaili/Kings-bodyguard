@@ -36,7 +36,8 @@ public class PlayerController : MonoBehaviour
 
     // State
     private float _lastDashTime;
-    private float _lastParryTime;
+
+    //private float _lastParryTime;
     private float _lastAttackTime;
     private float _gravity = -20f;
     private int _preparedSpellIndex = 0; // 0: nothing
@@ -55,6 +56,12 @@ public class PlayerController : MonoBehaviour
 
     [SerializeField]
     private HUDDataSource hudDataSource;
+
+    [SerializeField]
+    private DamageHandler damageHandler;
+
+    [SerializeField]
+    private Hurtbox hurtbox;
 
     private enum State
     {
@@ -235,6 +242,10 @@ public class PlayerController : MonoBehaviour
         if (spellInstance.TryGetComponent(out FollowParent followScript))
         {
             followScript.Initialize(transform);
+        }
+        if (spellInstance.TryGetComponent(out ShieldController shieldScript))
+        {
+            shieldScript.Initialize(damageHandler, hurtbox);
         }
 
         _preparedSpellIndex = 0;
