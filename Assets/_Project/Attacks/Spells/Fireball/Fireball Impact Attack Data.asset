@@ -14,5 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AttackData
   damage: 2
   knockback: 0
+  attackType: 1
+  swingSound: {fileID: 0}
+  hitSound: {fileID: 0}
   attackName: Fireball Impact
   attackId: 0

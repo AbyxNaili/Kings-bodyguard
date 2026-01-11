@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AttackData
   damage: 10
   knockback: 2
+  attackType: 1
   swingSound: {fileID: 8300000, guid: 0bb2c943095227144a42811955a6b1e4, type: 3}
   hitSound: {fileID: 0}
   attackName: Lightning Bolt

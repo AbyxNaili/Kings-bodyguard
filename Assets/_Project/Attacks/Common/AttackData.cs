@@ -12,6 +12,8 @@ public class AttackData : ScriptableObject
     [Range(0, 1)]
     public float knockback;
 
+    public AttackType attackType;
+
     [Header("Audio")]
     public AudioClip swingSound;
     public AudioClip hitSound;
@@ -24,4 +26,12 @@ public class AttackData : ScriptableObject
     public int attackId = 0;
 
     #endregion
+}
+
+public enum AttackType
+{
+    PlayerAttack,
+    PlayerAbility,
+    EnemyAttack,
+    EnemyAbility,
 }

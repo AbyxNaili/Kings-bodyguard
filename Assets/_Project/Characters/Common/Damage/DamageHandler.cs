@@ -34,10 +34,22 @@ public class DamageHandler : MonoBehaviour
 
     private void OnHit(Hitbox hitbox)
     {
-        // ! TODO: invulnerability checks, damage mitigation/resistance checks, etc.
-        // ! TODO: knockback?
-        if (!Invincible)
-            health.Damage(hitbox.AttackData.damage);
+        if (Invincible)
+            return;
+
+        var damage = (float)hitbox.AttackData.damage;
+        switch (hitbox.AttackData.attackType)
+        {
+            case AttackType.PlayerAttack:
+                damage *= UpgradeManager.Instance.GetUpgradeCoeficient(UpgradeType.AttackDamage);
+                break;
+            case AttackType.PlayerAbility:
+                damage *= UpgradeManager.Instance.GetUpgradeCoeficient(UpgradeType.AbilityDamage);
+                break;
+            default:
+                return;
+        }
+        health.Damage((int)damage);
     }
 
     #endregion

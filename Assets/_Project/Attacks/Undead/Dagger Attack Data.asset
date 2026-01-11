@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AttackData
   damage: 10
   knockback: 2
+  attackType: 2
   swingSound: {fileID: 8300000, guid: 61144bc15b9071a498b3fb146a168fa7, type: 3}
   hitSound: {fileID: 8300000, guid: e82b9a3b89c98b149b8db3646bb58e0c, type: 3}
   attackName: Dagger Attacl

@@ -10087,8 +10087,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 028086df52f18ae46935cf48e9d76406, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageSource
-  baseAttackData: {fileID: 11400000, guid: edade977d2678d74baa20b1e6bf7493e, type: 2}
+  baseAttackData: {fileID: 11400000, guid: 30edb323f0935af419520f7e3635940b, type: 2}
   audioSource: {fileID: 3100949215833275016}
+  originalPitch: 1
+  originalVolume: 1
+  variateSwingSound: 0
+  minPitch: 0.85
+  maxPitch: 1.15
+  minVolume: 0.8
+  maxVolume: 1
 --- !u!82 &3100949215833275016
 AudioSource:
   m_ObjectHideFlags: 0
