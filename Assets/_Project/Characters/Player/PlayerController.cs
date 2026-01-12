@@ -112,6 +112,11 @@ public class PlayerController : MonoBehaviour
         _inputActions.Gameplay.Move.canceled += ctx => _moveInput = Vector2.zero;
 
         _inputActions.Gameplay.Dash.performed += _ => TryDash();
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#endif
+        _inputActions.Gameplay.Exit.performed += _ => Application.Quit();
+
         //_inputActions.Gameplay.Parry.performed += _ => TryParry();
     }
 

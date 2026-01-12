@@ -156,18 +156,18 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""Cancel"",
+                    ""name"": ""DebugMusic"",
                     ""type"": ""Button"",
-                    ""id"": ""b85c650c-964b-4e93-a41d-e41014bf1812"",
+                    ""id"": ""1b813034-8850-4cb8-b2ac-1d56bbe63aa4"",
                     ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""DebugMusic"",
+                    ""name"": ""Exit"",
                     ""type"": ""Button"",
-                    ""id"": ""1b813034-8850-4cb8-b2ac-1d56bbe63aa4"",
+                    ""id"": ""2eb0e626-d0a6-485a-a055-329b7650a9f3"",
                     ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
@@ -342,23 +342,23 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
-                    ""id"": ""d0eaf8c6-f28d-4416-bbd3-dcd608cd7876"",
-                    ""path"": ""<Mouse>/rightButton"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""Cancel"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
                     ""id"": ""9c041f05-dd6a-4dbb-9cd8-ee624a978bec"",
                     ""path"": ""<Keyboard>/n"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""DebugMusic"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""dfc78f73-0e63-4b97-8ec2-06183798198e"",
+                    ""path"": ""<Keyboard>/escape"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Exit"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -376,8 +376,8 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         m_Gameplay_SetSpell1 = m_Gameplay.FindAction("SetSpell1", throwIfNotFound: true);
         m_Gameplay_SetSpell2 = m_Gameplay.FindAction("SetSpell2", throwIfNotFound: true);
         m_Gameplay_SetSpell3 = m_Gameplay.FindAction("SetSpell3", throwIfNotFound: true);
-        m_Gameplay_Cancel = m_Gameplay.FindAction("Cancel", throwIfNotFound: true);
         m_Gameplay_DebugMusic = m_Gameplay.FindAction("DebugMusic", throwIfNotFound: true);
+        m_Gameplay_Exit = m_Gameplay.FindAction("Exit", throwIfNotFound: true);
     }
 
     ~@PlayerControls()
@@ -465,8 +465,8 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
     private readonly InputAction m_Gameplay_SetSpell1;
     private readonly InputAction m_Gameplay_SetSpell2;
     private readonly InputAction m_Gameplay_SetSpell3;
-    private readonly InputAction m_Gameplay_Cancel;
     private readonly InputAction m_Gameplay_DebugMusic;
+    private readonly InputAction m_Gameplay_Exit;
     /// <summary>
     /// Provides access to input actions defined in input action map "Gameplay".
     /// </summary>
@@ -507,13 +507,13 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @SetSpell3 => m_Wrapper.m_Gameplay_SetSpell3;
         /// <summary>
-        /// Provides access to the underlying input action "Gameplay/Cancel".
-        /// </summary>
-        public InputAction @Cancel => m_Wrapper.m_Gameplay_Cancel;
-        /// <summary>
         /// Provides access to the underlying input action "Gameplay/DebugMusic".
         /// </summary>
         public InputAction @DebugMusic => m_Wrapper.m_Gameplay_DebugMusic;
+        /// <summary>
+        /// Provides access to the underlying input action "Gameplay/Exit".
+        /// </summary>
+        public InputAction @Exit => m_Wrapper.m_Gameplay_Exit;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -561,12 +561,12 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @SetSpell3.started += instance.OnSetSpell3;
             @SetSpell3.performed += instance.OnSetSpell3;
             @SetSpell3.canceled += instance.OnSetSpell3;
-            @Cancel.started += instance.OnCancel;
-            @Cancel.performed += instance.OnCancel;
-            @Cancel.canceled += instance.OnCancel;
             @DebugMusic.started += instance.OnDebugMusic;
             @DebugMusic.performed += instance.OnDebugMusic;
             @DebugMusic.canceled += instance.OnDebugMusic;
+            @Exit.started += instance.OnExit;
+            @Exit.performed += instance.OnExit;
+            @Exit.canceled += instance.OnExit;
         }
 
         /// <summary>
@@ -599,12 +599,12 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @SetSpell3.started -= instance.OnSetSpell3;
             @SetSpell3.performed -= instance.OnSetSpell3;
             @SetSpell3.canceled -= instance.OnSetSpell3;
-            @Cancel.started -= instance.OnCancel;
-            @Cancel.performed -= instance.OnCancel;
-            @Cancel.canceled -= instance.OnCancel;
             @DebugMusic.started -= instance.OnDebugMusic;
             @DebugMusic.performed -= instance.OnDebugMusic;
             @DebugMusic.canceled -= instance.OnDebugMusic;
+            @Exit.started -= instance.OnExit;
+            @Exit.performed -= instance.OnExit;
+            @Exit.canceled -= instance.OnExit;
         }
 
         /// <summary>
@@ -695,18 +695,18 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnSetSpell3(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "Cancel" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnCancel(InputAction.CallbackContext context);
-        /// <summary>
         /// Method invoked when associated input action "DebugMusic" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnDebugMusic(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Exit" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnExit(InputAction.CallbackContext context);
     }
 }
