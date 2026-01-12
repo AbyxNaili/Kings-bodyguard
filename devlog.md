@@ -40,6 +40,9 @@
 |---|---|---|
 | Add music | Dominik Masár | 1 |
 | Add footsteps SFX | Dominik Masár | 1 |
+| Spell hud | Lilian Skybů | 2 |
+| Animation fix | Lilian Skybů | 1 |
+| Balance | Lilian Skybů | 1 |
 
 ## Week of December 29, 2025 - January 04, 2026
 
@@ -48,6 +51,7 @@
 | Add attack SFX | Dominik Masár | 3 |
 | Improve spells VFX | Dominik Masár | 5 |
 | Add Shield spell VFX | Dominik Masár | 2 |
+| Environmental assets | Lilian Skybů | 10 |
 
 ## Week of January 05, 2026 - January 11, 2026
 
@@ -55,3 +59,5 @@
 |---|---|---|
 | Add missing VFX & SFX | Dominik Masár | 5 |
 | Implement shield mechanic | Dominik Masár | 2 |
+| Upgrade system visuals | Lilian Skybů | 2 |
+| Merge everything together | Lilian Skybů | 3 |
