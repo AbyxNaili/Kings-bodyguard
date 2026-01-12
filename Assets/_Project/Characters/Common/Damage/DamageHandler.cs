@@ -47,7 +47,7 @@ public class DamageHandler : MonoBehaviour
                 damage *= UpgradeManager.Instance.GetUpgradeCoeficient(UpgradeType.AbilityDamage);
                 break;
             default:
-                return;
+                break;
         }
         health.Damage((int)damage);
     }
