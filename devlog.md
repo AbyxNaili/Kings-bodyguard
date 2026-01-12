@@ -61,3 +61,11 @@
 | Implement shield mechanic | Dominik Masár | 2 |
 | Upgrade system visuals | Lilian Skybů | 2 |
 | Merge everything together | Lilian Skybů | 3 |
+| Implement upgrade manager | Dominik Masár | 1 |
+
+## Week of January 12, 2026 - January 18, 2026
+
+| Task | Author | Hours |
+|---|---|---|
+| Revise all game managers | Dominik Masár | 1 |
+| Add level switching | Dominik Masár | 5 |
