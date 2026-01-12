@@ -337,6 +337,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 708035702987056667}
     m_Modifications:
     - target: {fileID: -8435658663263681326, guid: d0e05faeae6a98f4ca4694ac987dabcc, type: 3}
+      propertyPath: moveSpeed
+      value: 1.75
+      objectReference: {fileID: 0}
+    - target: {fileID: -8435658663263681326, guid: d0e05faeae6a98f4ca4694ac987dabcc, type: 3}
       propertyPath: spellCDs.Array.size
       value: 3
       objectReference: {fileID: 0}
