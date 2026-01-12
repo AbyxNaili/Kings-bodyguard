@@ -29,7 +29,7 @@ Transform:
   m_GameObject: {fileID: 2160848351234972126}
   serializedVersion: 2
   m_LocalRotation: {x: 0.5, y: -0, z: -0, w: 0.8660254}
-  m_LocalPosition: {x: 0, y: 12.985381, z: -27.5}
+  m_LocalPosition: {x: 0, y: 12.990381, z: -14.400001}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -356,6 +356,22 @@ PrefabInstance:
       propertyPath: 'spellCDs.Array.data[2]'
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: -8435658663263681326, guid: d0e05faeae6a98f4ca4694ac987dabcc, type: 3}
+      propertyPath: 'spellHuds.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2068143325556131528}
+    - target: {fileID: -8435658663263681326, guid: d0e05faeae6a98f4ca4694ac987dabcc, type: 3}
+      propertyPath: 'spellHuds.Array.data[1]'
+      value: 
+      objectReference: {fileID: 4673275010614279738}
+    - target: {fileID: -8435658663263681326, guid: d0e05faeae6a98f4ca4694ac987dabcc, type: 3}
+      propertyPath: 'spellHuds.Array.data[2]'
+      value: 
+      objectReference: {fileID: 4191437862639406127}
+    - target: {fileID: -8435658663263681326, guid: d0e05faeae6a98f4ca4694ac987dabcc, type: 3}
+      propertyPath: 'spellHuds.Array.data[3]'
+      value: 
+      objectReference: {fileID: 7915401466599069266}
     - target: {fileID: 6984471477175327254, guid: d0e05faeae6a98f4ca4694ac987dabcc, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.17284739
@@ -495,8 +511,52 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ff1a629c27b89fd4b8de1698f757b78d, type: 3}
+--- !u!114 &2068143325556131528 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3999732197559929373, guid: ff1a629c27b89fd4b8de1698f757b78d, type: 3}
+  m_PrefabInstance: {fileID: 3112658438268570837}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8cf069da82aa464bb24cca45457e465, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpellHud
+--- !u!114 &4191437862639406127 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1231902572179112186, guid: ff1a629c27b89fd4b8de1698f757b78d, type: 3}
+  m_PrefabInstance: {fileID: 3112658438268570837}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8cf069da82aa464bb24cca45457e465, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpellHud
+--- !u!114 &4673275010614279738 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7775654452899443439, guid: ff1a629c27b89fd4b8de1698f757b78d, type: 3}
+  m_PrefabInstance: {fileID: 3112658438268570837}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8cf069da82aa464bb24cca45457e465, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpellHud
 --- !u!4 &6972822039832240367 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5473583185665846330, guid: ff1a629c27b89fd4b8de1698f757b78d, type: 3}
   m_PrefabInstance: {fileID: 3112658438268570837}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7915401466599069266 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5110255071747152519, guid: ff1a629c27b89fd4b8de1698f757b78d, type: 3}
+  m_PrefabInstance: {fileID: 3112658438268570837}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8cf069da82aa464bb24cca45457e465, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpellHud
