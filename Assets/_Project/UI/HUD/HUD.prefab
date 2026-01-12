@@ -74,8 +74,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -393,6 +393,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5473583185665846330}
+  - component: {fileID: 6716431215311239747}
   m_Layer: 0
   m_Name: HUD
   m_TagString: Untagged
@@ -417,6 +418,22 @@ Transform:
   - {fileID: 9077218692019243543}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6716431215311239747
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 201474026432180416}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2523514efcde154ab70d6b32574708b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HudManager
+  playing: {fileID: 7674875727134125167}
+  upgrade: {fileID: 5222766723399146556}
+  upgradeSouls: {fileID: 7469452924874967813}
+  gameSouls: {fileID: 6088859195330857311}
 --- !u!1 &281358961230267971
 GameObject:
   m_ObjectHideFlags: 0
@@ -641,8 +658,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -716,7 +733,7 @@ GameObject:
   - component: {fileID: 4873563680007648935}
   - component: {fileID: 1685994407603667230}
   m_Layer: 5
-  m_Name: UpgradeButton (2)
+  m_Name: max hp
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -825,7 +842,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 4873563680007648935}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 6716431215311239747}
+        m_TargetAssemblyTypeName: HudManager, Assembly-CSharp
+        m_MethodName: UpgradeHealth
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &601710835495612693
 GameObject:
   m_ObjectHideFlags: 0
@@ -900,8 +929,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1567,8 +1596,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -2491,7 +2520,7 @@ GameObject:
   - component: {fileID: 2037228916000854183}
   - component: {fileID: 3333857743142962504}
   m_Layer: 5
-  m_Name: UpgradeButton (4)
+  m_Name: ability speed
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2600,7 +2629,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2037228916000854183}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 6716431215311239747}
+        m_TargetAssemblyTypeName: HudManager, Assembly-CSharp
+        m_MethodName: UpgradeAbilitySpeed
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &4091220568606562158
 GameObject:
   m_ObjectHideFlags: 0
@@ -2614,7 +2655,7 @@ GameObject:
   - component: {fileID: 1822387089928620350}
   - component: {fileID: 532643964399372880}
   m_Layer: 5
-  m_Name: UpgradeButton
+  m_Name: attack damage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2723,7 +2764,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1822387089928620350}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 6716431215311239747}
+        m_TargetAssemblyTypeName: HudManager, Assembly-CSharp
+        m_MethodName: UpgradeAttackDamage
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &4225280035296371732
 GameObject:
   m_ObjectHideFlags: 0
@@ -2774,7 +2827,7 @@ GameObject:
   - component: {fileID: 5743303220983660917}
   - component: {fileID: 3271091999834303211}
   m_Layer: 5
-  m_Name: UpgradeButton (1)
+  m_Name: ability damage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2883,7 +2936,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 5743303220983660917}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 6716431215311239747}
+        m_TargetAssemblyTypeName: HudManager, Assembly-CSharp
+        m_MethodName: UpgradeSpellDamage
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &4914914549730668474
 GameObject:
   m_ObjectHideFlags: 0
@@ -3160,7 +3225,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &9077218692019243543
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3318,8 +3383,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -5093,8 +5158,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -5350,7 +5415,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1090784327595469282}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 6716431215311239747}
+        m_TargetAssemblyTypeName: HudManager, Assembly-CSharp
+        m_MethodName: SwitchPlaying
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &8248118211506181329
 GameObject:
   m_ObjectHideFlags: 0
@@ -5654,7 +5731,7 @@ GameObject:
   - component: {fileID: 2659688767510275011}
   - component: {fileID: 1925097814653914594}
   m_Layer: 5
-  m_Name: UpgradeButton (5)
+  m_Name: dash cd
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5763,7 +5840,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2659688767510275011}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 6716431215311239747}
+        m_TargetAssemblyTypeName: HudManager, Assembly-CSharp
+        m_MethodName: UpgradeDash
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &8558255145885229056
 GameObject:
   m_ObjectHideFlags: 0
@@ -6056,7 +6145,7 @@ GameObject:
   - component: {fileID: 4953625705305199322}
   - component: {fileID: 5831840344300646607}
   m_Layer: 5
-  m_Name: UpgradeButton (3)
+  m_Name: attack speed
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6165,7 +6254,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 4953625705305199322}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 6716431215311239747}
+        m_TargetAssemblyTypeName: HudManager, Assembly-CSharp
+        m_MethodName: UpgradeAttackSpeed
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &9104302088256953011
 GameObject:
   m_ObjectHideFlags: 0
