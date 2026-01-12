@@ -114,7 +114,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ca2976c0f4a8b7479a45075846b6433, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  faderCanvasGroup: {fileID: 0}
+  faderCanvasGroup: {fileID: 5442810318528012}
   fadeDuration: 1
 --- !u!1 &3531916193891055106
 GameObject:
@@ -127,7 +127,7 @@ GameObject:
   - component: {fileID: 8812513586314430666}
   - component: {fileID: 3217295181621473307}
   - component: {fileID: 7960208773974693801}
-  - component: {fileID: 7748796019984149230}
+  - component: {fileID: 5442810318528012}
   m_Layer: 0
   m_Name: Fader
   m_TagString: Untagged
@@ -192,25 +192,15 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!95 &7748796019984149230
-Animator:
-  serializedVersion: 7
+--- !u!225 &5442810318528012
+CanvasGroup:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3531916193891055106}
   m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 87addbf10ffa8e540b231ff1f32d2294, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
+  m_Alpha: 0
+  m_Interactable: 1
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0

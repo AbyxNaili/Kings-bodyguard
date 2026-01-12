@@ -226,6 +226,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Character
       objectReference: {fileID: 0}
+    - target: {fileID: 5414758000443253801, guid: 178ba6172cf6f06488dbcee74e8c3d9e, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
     - target: {fileID: 7704838053853310519, guid: 178ba6172cf6f06488dbcee74e8c3d9e, type: 3}
       propertyPath: _spellPrefab
       value: 

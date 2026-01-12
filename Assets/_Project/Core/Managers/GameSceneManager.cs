@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class GameSceneManager : MonoBehaviour
 {
@@ -12,6 +13,14 @@ public class GameSceneManager : MonoBehaviour
 
     [SerializeField]
     private float fadeDuration = 1f;
+
+    private void Start()
+    {
+        faderCanvasGroup.alpha = 1;
+
+        // Start fading to clear
+        StartCoroutine(Fade(0));
+    }
 
     private void Awake()
     {

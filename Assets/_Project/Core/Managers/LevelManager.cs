@@ -32,7 +32,7 @@ public class LevelManager : MonoBehaviour
         enemyCount = GameObject.FindGameObjectsWithTag("Enemy").Length;
 
         // 2. Find the Exit with a tag
-        exitTrigger = GameObject.FindWithTag("Exit");
+        exitTrigger = GameObject.FindWithTag("ExitTrigger");
 
         // 3. Hide the exit at the start (if it exists)
         if (exitTrigger != null)

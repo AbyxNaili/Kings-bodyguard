@@ -54,13 +54,21 @@ public class MeleeEnemyController : MonoBehaviour
         agent.updateUpAxis = false;
 
         currentState = State.Idle;
-
-        health.Died += () => Destroy(transform.parent.gameObject);
     }
 
     void Awake()
     {
         _player = GameObject.FindGameObjectWithTag("Player").transform;
+    }
+
+    private void OnEnable()
+    {
+        health.Died += () => HandleDeath();
+    }
+
+    private void OnDisable()
+    {
+        health.Died -= () => HandleDeath();
     }
 
     void Update()
@@ -172,5 +180,11 @@ public class MeleeEnemyController : MonoBehaviour
         Gizmos.DrawWireSphere(transform.parent.position, detectionRange);
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(transform.parent.position, attackRange);
+    }
+
+    void HandleDeath()
+    {
+        LevelManager.Instance.EnemyKilled();
+        Destroy(transform.parent.gameObject);
     }
 }

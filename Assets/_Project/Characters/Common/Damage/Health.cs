@@ -43,7 +43,7 @@ public class Health : MonoBehaviour
 
             HealthChanged(newValue);
             if (value <= 0)
-                Died();
+                Died.Invoke();
         }
     }
 
