@@ -113,9 +113,11 @@ public class PlayerController : MonoBehaviour
 
         _inputActions.Gameplay.Dash.performed += _ => TryDash();
 #if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
-#endif
+        _inputActions.Gameplay.Exit.performed += _ =>
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
         _inputActions.Gameplay.Exit.performed += _ => Application.Quit();
+#endif
 
         //_inputActions.Gameplay.Parry.performed += _ => TryParry();
     }
