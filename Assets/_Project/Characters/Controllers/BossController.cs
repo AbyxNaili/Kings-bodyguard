@@ -14,9 +14,13 @@ public class BossController : MonoBehaviour
 
     public State currentState = State.Idle;
 
+    [Header("Animators")]
+    public Animator anim;
+    public Animator weaponAnim;
+
     [Header("Settings")]
     public float detectionRange = 20f;
-    public float meleeRange = 3.5f;
+    public float meleeRange = 5f;
     public float rangedRange = 12f;
     public float globalCooldown = 1.5f;
     public float rotationSpeed = 5f;
@@ -24,7 +28,7 @@ public class BossController : MonoBehaviour
     [Header("Attack Timings")]
     // Time from start of animation until the damage/projectile should happen
     public float smashImpactTime = 0.8f;
-    public float slashImpactTime = 0.5f;
+    public float slashImpactTime = 1f;
     public float throwSpawnTime = 0.6f;
     public float castSpawnTime = 1.0f;
 
@@ -41,7 +45,6 @@ public class BossController : MonoBehaviour
     public GameObject spellPrefab; // For Cast
 
     private NavMeshAgent agent;
-    private Animator anim;
     private float readyToAttackTime; // Replaces lastAttackTime for cleaner logic
 
     void Start()
@@ -62,7 +65,7 @@ public class BossController : MonoBehaviour
             return;
 
         // Sync Animation Speed
-        anim.SetFloat("Speed", agent.velocity.magnitude);
+        //anim.SetFloat("Speed", agent.velocity.magnitude);
 
         // State Machine
         switch (currentState)
@@ -88,9 +91,13 @@ public class BossController : MonoBehaviour
         float distance = Vector3.Distance(transform.position, player.position);
 
         // If player is seen, start chasing
-        if (distance < detectionRange)
+        if (
+            (distance < detectionRange && Time.time >= readyToAttackTime)
+            || (distance < detectionRange && distance > meleeRange && Time.time < readyToAttackTime)
+        )
         {
             currentState = State.Chase;
+            anim.SetTrigger("Chase");
         }
     }
 
@@ -99,8 +106,16 @@ public class BossController : MonoBehaviour
         float distance = Vector3.Distance(transform.position, player.position);
 
         // Always keep moving towards player in Chase state
-        agent.isStopped = false;
-        agent.SetDestination(player.position);
+        if (distance > meleeRange)
+        {
+            agent.isStopped = false;
+            agent.SetDestination(player.position);
+        }
+        else
+        {
+            anim.SetTrigger("Idle");
+            currentState = State.Idle;
+        }
 
         // Only try to make a decision if our cooldown is ready
         if (Time.time >= readyToAttackTime)
@@ -179,20 +194,11 @@ public class BossController : MonoBehaviour
         agent.velocity = Vector3.zero;
         anim.SetTrigger(trigger);
 
-        // 2. Wait for the "Hit" moment in the animation
+        weaponAnim.SetBool("AttackActive", true); // Triggers the attack hitbox animation
         yield return new WaitForSeconds(impactDelay);
 
-        // 3. EXECUTE MELEE LOGIC
-        // Here you would do a Physics.OverlapSphere or call a method on a hitbox script
-        // Example: CheckForMeleeHit();
-        float dist = Vector3.Distance(transform.position, player.position);
-        if (dist <= meleeRange + 1f) // +1 buffer for movement
-        {
-            // Debug.Log("Player Hit by " + trigger);
-            // player.GetComponent<Health>().TakeDamage(10);
-        }
+        weaponAnim.SetBool("AttackActive", false); // Stops the attack hitbox animation
 
-        // 4. Wait for the rest of the animation (Recovery)
         yield return new WaitForSeconds(totalDuration - impactDelay);
 
         // 5. Finish
@@ -233,6 +239,7 @@ public class BossController : MonoBehaviour
     {
         readyToAttackTime = Time.time + cooldown;
         currentState = State.Chase;
+        anim.SetTrigger("Chase");
     }
 
     void FaceTarget()

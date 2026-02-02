@@ -18,12 +18,12 @@ public class UpgradeManager : MonoBehaviour
 
     private Dictionary<UpgradeType, Upgrade> _upgrades = new Dictionary<UpgradeType, Upgrade>()
     {
-        { UpgradeType.AttackDamage, new Upgrade(1f, 0.2f) },
-        { UpgradeType.AttackSpeed, new Upgrade(1f, -0.1f) },
-        { UpgradeType.AbilityDamage, new Upgrade(1f, 0.2f) },
-        { UpgradeType.AbilitySpeed, new Upgrade(1f, -0.1f) },
-        { UpgradeType.MaxHealth, new Upgrade(1f, 0.2f) }, // TODO implement
-        { UpgradeType.DashCooldown, new Upgrade(1f, 0.2f) },
+        { UpgradeType.AttackDamage, new Upgrade(1f, 0.2f, 20) },
+        { UpgradeType.AttackSpeed, new Upgrade(1f, -0.1f, 20) },
+        { UpgradeType.AbilityDamage, new Upgrade(1f, 0.2f, 20) },
+        { UpgradeType.AbilitySpeed, new Upgrade(1f, -0.1f, 20) },
+        { UpgradeType.MaxHealth, new Upgrade(1f, 0.2f, 20) }, // TODO implement
+        { UpgradeType.DashCooldown, new Upgrade(1f, 0.2f, 20) },
     };
 
     void Awake()
@@ -41,7 +41,10 @@ public class UpgradeManager : MonoBehaviour
     public bool TryIncreaseUpgrade(UpgradeType upgradeType)
     {
         var upgrade = _upgrades[upgradeType];
-        if (upgrade.UpgradeLevel < MaxUpgrades)
+        if (
+            upgrade.UpgradeLevel < MaxUpgrades
+            && upgrade.UpgradePrice >= GlobalGameManager.Instance.CurrentSouls
+        )
         {
             upgrade.IncreaseUpgrade();
             return true;

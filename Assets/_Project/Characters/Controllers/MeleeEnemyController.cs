@@ -6,6 +6,7 @@ using UnityEngine.AI;
 public class MeleeEnemyController : MonoBehaviour
 {
     [Header("Settings")]
+    public int soulReward = 3;
     public float detectionRange = 10f;
     public float attackRange = 2f;
     public float attackCooldown = 1.5f;
@@ -177,14 +178,15 @@ public class MeleeEnemyController : MonoBehaviour
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(transform.parent.position, detectionRange);
+        //Gizmos.DrawWireSphere(transform.parent.position, detectionRange);
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.parent.position, attackRange);
+        //Gizmos.DrawWireSphere(transform.parent.position, attackRange);
     }
 
     void HandleDeath()
     {
         LevelManager.Instance.EnemyKilled();
+        GlobalGameManager.Instance.CurrentSouls += soulReward;
         Destroy(transform.parent.gameObject);
     }
 }

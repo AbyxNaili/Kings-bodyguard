@@ -8,7 +8,6 @@ public class LevelManager : MonoBehaviour
     [Header("Level State")]
     private int enemyCount;
     private GameObject exitTrigger;
-    private Animator exitAnimator;
 
     void Awake()
     {

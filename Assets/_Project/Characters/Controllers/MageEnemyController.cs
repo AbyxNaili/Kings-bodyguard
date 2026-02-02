@@ -5,6 +5,8 @@ using UnityEngine.AI;
 
 public class MageEnemyController : MonoBehaviour
 {
+    public int soulReward = 5;
+
     [Header("Settings")]
     public float detectionRange = 15f;
     public float castRange = 8f;
@@ -202,6 +204,7 @@ public class MageEnemyController : MonoBehaviour
     void HandleDeath()
     {
         LevelManager.Instance.EnemyKilled();
+        GlobalGameManager.Instance.CurrentSouls += soulReward;
         Destroy(transform.parent.gameObject);
     }
 }
