@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(NavMeshAgent), typeof(Animator))]
 public class BossController : MonoBehaviour
@@ -44,6 +45,9 @@ public class BossController : MonoBehaviour
     public GameObject rockPrefab; // For Throw
     public GameObject spellPrefab; // For Cast
 
+    [SerializeField]
+    private Health health;
+
     private NavMeshAgent agent;
     private float readyToAttackTime; // Replaces lastAttackTime for cleaner logic
     private bool paused = false;
@@ -58,6 +62,16 @@ public class BossController : MonoBehaviour
 
         if (player == null)
             player = GameObject.FindGameObjectWithTag("Player").transform;
+    }
+
+    private void OnEnable()
+    {
+        health.Died += () => HandleDeath();
+    }
+
+    private void OnDisable()
+    {
+        health.Died -= () => HandleDeath();
     }
 
     void Update()
@@ -265,5 +279,11 @@ public class BossController : MonoBehaviour
         Gizmos.DrawWireSphere(transform.position, meleeRange);
         Gizmos.color = Color.blue;
         Gizmos.DrawWireSphere(transform.position, rangedRange);
+    }
+
+    void HandleDeath()
+    {
+        GlobalGameManager.Instance.Paused = true;
+        // TODO: Win screen
     }
 }
