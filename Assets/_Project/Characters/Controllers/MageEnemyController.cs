@@ -27,6 +27,8 @@ public class MageEnemyController : MonoBehaviour
     [SerializeField]
     private Health health;
 
+    private bool paused = false;
+
     private enum State
     {
         Idle,
@@ -77,6 +79,16 @@ public class MageEnemyController : MonoBehaviour
 
     void Update()
     {
+        if (GlobalGameManager.Instance.Paused && !paused)
+        {
+            paused = true;
+            agent.isStopped = true;
+        }
+        else if (paused && !GlobalGameManager.Instance.Paused)
+        {
+            paused = false;
+            agent.isStopped = false;
+        }
         // Run the logic for the current state every frame
         switch (currentState)
         {

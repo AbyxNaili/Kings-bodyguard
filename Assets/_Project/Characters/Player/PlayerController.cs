@@ -129,9 +129,17 @@ public class PlayerController : MonoBehaviour
             hudDataSource.healthFillLevel = (float)health.CurrentHealth / health.MaxHealth;
     }
 
-    private void OnEnable() => _inputActions.Enable();
+    private void OnEnable()
+    {
+        health.Died += () => HandleDeath();
+        _inputActions.Enable();
+    }
 
-    private void OnDisable() => _inputActions.Disable();
+    private void OnDisable()
+    {
+        health.Died -= () => HandleDeath();
+        _inputActions.Disable();
+    }
 
     private void Update()
     {
@@ -396,6 +404,12 @@ public class PlayerController : MonoBehaviour
 
         _velocity.y += _gravity * Time.deltaTime;
         _controller.Move(_velocity * Time.deltaTime);
+    }
+
+    private void HandleDeath()
+    {
+        HudManager.Instance.SwitchUpgrade();
+        GlobalGameManager.Instance.Paused = true;
     }
 
     #endregion

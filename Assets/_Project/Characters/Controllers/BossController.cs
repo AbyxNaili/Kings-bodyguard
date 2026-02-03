@@ -46,6 +46,7 @@ public class BossController : MonoBehaviour
 
     private NavMeshAgent agent;
     private float readyToAttackTime; // Replaces lastAttackTime for cleaner logic
+    private bool paused = false;
 
     void Start()
     {
@@ -61,8 +62,16 @@ public class BossController : MonoBehaviour
 
     void Update()
     {
-        if (player == null)
-            return;
+        if (GlobalGameManager.Instance.Paused && !paused)
+        {
+            paused = true;
+            agent.isStopped = true;
+        }
+        else if (paused && !GlobalGameManager.Instance.Paused)
+        {
+            paused = false;
+            agent.isStopped = false;
+        }
 
         // Sync Animation Speed
         //anim.SetFloat("Speed", agent.velocity.magnitude);
@@ -143,25 +152,14 @@ public class BossController : MonoBehaviour
 
                 if (shouldAttack)
                 {
-                    // 50/50 Chance for Throw or Cast
-                    if (Random.value > 0.5f)
-                        StartCoroutine(
-                            ProjectileAttackRoutine(
-                                "Throw",
-                                rockPrefab,
-                                throwSpawnTime,
-                                throwTotalDuration
-                            )
-                        );
-                    else
-                        StartCoroutine(
-                            ProjectileAttackRoutine(
-                                "Cast",
-                                spellPrefab,
-                                castSpawnTime,
-                                castTotalDuration
-                            )
-                        );
+                    StartCoroutine(
+                        ProjectileAttackRoutine(
+                            "Throw",
+                            rockPrefab,
+                            throwSpawnTime,
+                            throwTotalDuration
+                        )
+                    );
                 }
                 else
                 {
@@ -224,7 +222,9 @@ public class BossController : MonoBehaviour
         // 3. EXECUTE PROJECTILE LOGIC
         if (projectilePrefab != null && handPosition != null)
         {
-            Instantiate(projectilePrefab, handPosition.position, transform.rotation);
+            var rock = Instantiate(projectilePrefab, handPosition.position, transform.rotation);
+            var rockScript = rock.GetComponent<RockController>();
+            rockScript.SetTarget(player.position);
         }
 
         // 4. Wait for the rest of the animation

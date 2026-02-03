@@ -4,6 +4,7 @@ public class GlobalGameManager : MonoBehaviour
 {
     public static GlobalGameManager Instance;
 
+    public bool Paused = false;
     private int _currentSouls = 0;
     public int CurrentSouls
     {

@@ -1,7 +1,6 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
 public class GameSceneManager : MonoBehaviour
 {
@@ -55,6 +54,14 @@ public class GameSceneManager : MonoBehaviour
     /// <summary>
     /// Call this for specific scenes (like "MainMenu"): GameSceneManager.Instance.LoadScene("MainMenu");
     /// </summary>
+    public void Restart()
+    {
+        StartCoroutine(LoadSceneRoutine(0));
+    }
+
+    /// <summary>
+    /// Call this for specific scenes (like "MainMenu"): GameSceneManager.Instance.LoadScene("MainMenu");
+    /// </summary>
     public void LoadScene(string sceneName)
     {
         StartCoroutine(LoadSceneRoutine(sceneName));
@@ -65,6 +72,17 @@ public class GameSceneManager : MonoBehaviour
     {
         yield return StartCoroutine(Fade(1)); // Fade to Black
         yield return SceneManager.LoadSceneAsync(index); // Load Scene
+
+        GlobalGameManager.Instance.Paused = false;
+        if (SceneManager.GetActiveScene().name == "throne room")
+        {
+            MusicManager.Instance.SwitchToBattle();
+        }
+        else
+        {
+            MusicManager.Instance.SwitchToCasual();
+        }
+
         yield return StartCoroutine(Fade(0)); // Fade to Clear
     }
 
@@ -73,6 +91,17 @@ public class GameSceneManager : MonoBehaviour
     {
         yield return StartCoroutine(Fade(1));
         yield return SceneManager.LoadSceneAsync(name);
+
+        GlobalGameManager.Instance.Paused = false;
+        if (SceneManager.GetActiveScene().name == "throne room")
+        {
+            MusicManager.Instance.SwitchToBattle();
+        }
+        else
+        {
+            MusicManager.Instance.SwitchToCasual();
+        }
+
         yield return StartCoroutine(Fade(0));
     }
 

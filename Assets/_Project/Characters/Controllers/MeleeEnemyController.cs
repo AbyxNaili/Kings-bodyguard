@@ -72,8 +72,21 @@ public class MeleeEnemyController : MonoBehaviour
         health.Died -= () => HandleDeath();
     }
 
+    private bool paused = false;
+
     void Update()
     {
+        if (GlobalGameManager.Instance.Paused && !paused)
+        {
+            paused = true;
+            agent.isStopped = true;
+        }
+        else if (paused && !GlobalGameManager.Instance.Paused)
+        {
+            paused = false;
+            agent.isStopped = false;
+        }
+
         switch (currentState)
         {
             case State.Idle:
