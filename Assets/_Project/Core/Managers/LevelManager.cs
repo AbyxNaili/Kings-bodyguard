@@ -5,6 +5,7 @@ public class LevelManager : MonoBehaviour
 {
     public static LevelManager Instance;
     public int PlayerHealth { get; private set; } = 100;
+    public int PlayerMaxHealth { get; private set; } = 100;
 
     [Header("Level State")]
     private int enemyCount;
@@ -53,6 +54,11 @@ public class LevelManager : MonoBehaviour
         }
     }
 
+    public void Reset()
+    {
+        PlayerHealth = PlayerMaxHealth;
+    }
+
     void UnlockExit()
     {
         if (exitTrigger != null)
@@ -71,6 +77,7 @@ public class LevelManager : MonoBehaviour
             Debug.LogWarning("No exit trigger found in the scene to unlock.");
         }
         var playerHealth = GameObject.FindWithTag("Player").GetComponent<Health>();
+        PlayerMaxHealth = playerHealth.MaxHealth;
         PlayerHealth = playerHealth.CurrentHealth;
     }
 }

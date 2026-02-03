@@ -51,11 +51,9 @@ public class GameSceneManager : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Call this for specific scenes (like "MainMenu"): GameSceneManager.Instance.LoadScene("MainMenu");
-    /// </summary>
     public void Restart()
     {
+        LevelManager.Instance.Reset();
         StartCoroutine(LoadSceneRoutine(0));
     }
 
