@@ -86,6 +86,8 @@ public class MeleeEnemyController : MonoBehaviour
             paused = false;
             agent.isStopped = false;
         }
+        if (paused)
+            return;
 
         switch (currentState)
         {

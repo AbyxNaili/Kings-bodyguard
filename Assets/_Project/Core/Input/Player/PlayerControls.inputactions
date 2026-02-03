@@ -68,24 +68,6 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
-                },
-                {
-                    "name": "DebugMusic",
-                    "type": "Button",
-                    "id": "1b813034-8850-4cb8-b2ac-1d56bbe63aa4",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "Exit",
-                    "type": "Button",
-                    "id": "2eb0e626-d0a6-485a-a055-329b7650a9f3",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -253,26 +235,52 @@
                     "action": "SetSpell3",
                     "isComposite": false,
                     "isPartOfComposite": false
-                },
+                }
+            ]
+        },
+        {
+            "name": "Misc",
+            "id": "52024b45-4c85-4ade-bb3d-e282c8ea8615",
+            "actions": [
                 {
-                    "name": "",
-                    "id": "9c041f05-dd6a-4dbb-9cd8-ee624a978bec",
-                    "path": "<Keyboard>/n",
-                    "interactions": "",
+                    "name": "Exit",
+                    "type": "Button",
+                    "id": "ea48f7a9-f5ed-4b63-8a91-c1e833ea9cf3",
+                    "expectedControlType": "",
                     "processors": "",
-                    "groups": "",
-                    "action": "DebugMusic",
-                    "isComposite": false,
-                    "isPartOfComposite": false
+                    "interactions": "",
+                    "initialStateCheck": false
                 },
                 {
+                    "name": "DebugMusic",
+                    "type": "Button",
+                    "id": "7c10c16c-269f-497d-bb7e-c1426de7c36e",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
                     "name": "",
-                    "id": "dfc78f73-0e63-4b97-8ec2-06183798198e",
+                    "id": "f3f9b6f9-4440-4330-a85e-98b5daa5b61f",
                     "path": "<Keyboard>/escape",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
                     "action": "Exit",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "e89211ea-a4ff-4478-8ac7-b897fa3ca69e",
+                    "path": "<Keyboard>/n",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "DebugMusic",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

@@ -10,6 +10,16 @@ public class Health : MonoBehaviour
     private int maxHealth;
     public int MaxHealth => maxHealth;
 
+    public void SetHealth(int value)
+    {
+        CurrentHealth = value;
+    }
+
+    public void SetMaxHealth(int value)
+    {
+        maxHealth = value;
+    }
+
     #endregion
     #region Events
 

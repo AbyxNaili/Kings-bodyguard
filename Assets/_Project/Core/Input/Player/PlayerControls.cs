@@ -154,24 +154,6 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
-                },
-                {
-                    ""name"": ""DebugMusic"",
-                    ""type"": ""Button"",
-                    ""id"": ""1b813034-8850-4cb8-b2ac-1d56bbe63aa4"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
-                },
-                {
-                    ""name"": ""Exit"",
-                    ""type"": ""Button"",
-                    ""id"": ""2eb0e626-d0a6-485a-a055-329b7650a9f3"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -339,26 +321,52 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""action"": ""SetSpell3"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
-                },
+                }
+            ]
+        },
+        {
+            ""name"": ""Misc"",
+            ""id"": ""52024b45-4c85-4ade-bb3d-e282c8ea8615"",
+            ""actions"": [
                 {
-                    ""name"": """",
-                    ""id"": ""9c041f05-dd6a-4dbb-9cd8-ee624a978bec"",
-                    ""path"": ""<Keyboard>/n"",
-                    ""interactions"": """",
+                    ""name"": ""Exit"",
+                    ""type"": ""Button"",
+                    ""id"": ""ea48f7a9-f5ed-4b63-8a91-c1e833ea9cf3"",
+                    ""expectedControlType"": """",
                     ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""DebugMusic"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 },
                 {
+                    ""name"": ""DebugMusic"",
+                    ""type"": ""Button"",
+                    ""id"": ""7c10c16c-269f-497d-bb7e-c1426de7c36e"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                }
+            ],
+            ""bindings"": [
+                {
                     ""name"": """",
-                    ""id"": ""dfc78f73-0e63-4b97-8ec2-06183798198e"",
+                    ""id"": ""f3f9b6f9-4440-4330-a85e-98b5daa5b61f"",
                     ""path"": ""<Keyboard>/escape"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""Exit"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""e89211ea-a4ff-4478-8ac7-b897fa3ca69e"",
+                    ""path"": ""<Keyboard>/n"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""DebugMusic"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -376,13 +384,16 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         m_Gameplay_SetSpell1 = m_Gameplay.FindAction("SetSpell1", throwIfNotFound: true);
         m_Gameplay_SetSpell2 = m_Gameplay.FindAction("SetSpell2", throwIfNotFound: true);
         m_Gameplay_SetSpell3 = m_Gameplay.FindAction("SetSpell3", throwIfNotFound: true);
-        m_Gameplay_DebugMusic = m_Gameplay.FindAction("DebugMusic", throwIfNotFound: true);
-        m_Gameplay_Exit = m_Gameplay.FindAction("Exit", throwIfNotFound: true);
+        // Misc
+        m_Misc = asset.FindActionMap("Misc", throwIfNotFound: true);
+        m_Misc_Exit = m_Misc.FindAction("Exit", throwIfNotFound: true);
+        m_Misc_DebugMusic = m_Misc.FindAction("DebugMusic", throwIfNotFound: true);
     }
 
     ~@PlayerControls()
     {
         UnityEngine.Debug.Assert(!m_Gameplay.enabled, "This will cause a leak and performance issues, PlayerControls.Gameplay.Disable() has not been called.");
+        UnityEngine.Debug.Assert(!m_Misc.enabled, "This will cause a leak and performance issues, PlayerControls.Misc.Disable() has not been called.");
     }
 
     /// <summary>
@@ -465,8 +476,6 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
     private readonly InputAction m_Gameplay_SetSpell1;
     private readonly InputAction m_Gameplay_SetSpell2;
     private readonly InputAction m_Gameplay_SetSpell3;
-    private readonly InputAction m_Gameplay_DebugMusic;
-    private readonly InputAction m_Gameplay_Exit;
     /// <summary>
     /// Provides access to input actions defined in input action map "Gameplay".
     /// </summary>
@@ -506,14 +515,6 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Gameplay/SetSpell3".
         /// </summary>
         public InputAction @SetSpell3 => m_Wrapper.m_Gameplay_SetSpell3;
-        /// <summary>
-        /// Provides access to the underlying input action "Gameplay/DebugMusic".
-        /// </summary>
-        public InputAction @DebugMusic => m_Wrapper.m_Gameplay_DebugMusic;
-        /// <summary>
-        /// Provides access to the underlying input action "Gameplay/Exit".
-        /// </summary>
-        public InputAction @Exit => m_Wrapper.m_Gameplay_Exit;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -561,12 +562,6 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @SetSpell3.started += instance.OnSetSpell3;
             @SetSpell3.performed += instance.OnSetSpell3;
             @SetSpell3.canceled += instance.OnSetSpell3;
-            @DebugMusic.started += instance.OnDebugMusic;
-            @DebugMusic.performed += instance.OnDebugMusic;
-            @DebugMusic.canceled += instance.OnDebugMusic;
-            @Exit.started += instance.OnExit;
-            @Exit.performed += instance.OnExit;
-            @Exit.canceled += instance.OnExit;
         }
 
         /// <summary>
@@ -599,12 +594,6 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @SetSpell3.started -= instance.OnSetSpell3;
             @SetSpell3.performed -= instance.OnSetSpell3;
             @SetSpell3.canceled -= instance.OnSetSpell3;
-            @DebugMusic.started -= instance.OnDebugMusic;
-            @DebugMusic.performed -= instance.OnDebugMusic;
-            @DebugMusic.canceled -= instance.OnDebugMusic;
-            @Exit.started -= instance.OnExit;
-            @Exit.performed -= instance.OnExit;
-            @Exit.canceled -= instance.OnExit;
         }
 
         /// <summary>
@@ -638,6 +627,113 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
     /// Provides a new <see cref="GameplayActions" /> instance referencing this action map.
     /// </summary>
     public GameplayActions @Gameplay => new GameplayActions(this);
+
+    // Misc
+    private readonly InputActionMap m_Misc;
+    private List<IMiscActions> m_MiscActionsCallbackInterfaces = new List<IMiscActions>();
+    private readonly InputAction m_Misc_Exit;
+    private readonly InputAction m_Misc_DebugMusic;
+    /// <summary>
+    /// Provides access to input actions defined in input action map "Misc".
+    /// </summary>
+    public struct MiscActions
+    {
+        private @PlayerControls m_Wrapper;
+
+        /// <summary>
+        /// Construct a new instance of the input action map wrapper class.
+        /// </summary>
+        public MiscActions(@PlayerControls wrapper) { m_Wrapper = wrapper; }
+        /// <summary>
+        /// Provides access to the underlying input action "Misc/Exit".
+        /// </summary>
+        public InputAction @Exit => m_Wrapper.m_Misc_Exit;
+        /// <summary>
+        /// Provides access to the underlying input action "Misc/DebugMusic".
+        /// </summary>
+        public InputAction @DebugMusic => m_Wrapper.m_Misc_DebugMusic;
+        /// <summary>
+        /// Provides access to the underlying input action map instance.
+        /// </summary>
+        public InputActionMap Get() { return m_Wrapper.m_Misc; }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Enable()" />
+        public void Enable() { Get().Enable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Disable()" />
+        public void Disable() { Get().Disable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.enabled" />
+        public bool enabled => Get().enabled;
+        /// <summary>
+        /// Implicitly converts an <see ref="MiscActions" /> to an <see ref="InputActionMap" /> instance.
+        /// </summary>
+        public static implicit operator InputActionMap(MiscActions set) { return set.Get(); }
+        /// <summary>
+        /// Adds <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <param name="instance">Callback instance.</param>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c> or <paramref name="instance"/> have already been added this method does nothing.
+        /// </remarks>
+        /// <seealso cref="MiscActions" />
+        public void AddCallbacks(IMiscActions instance)
+        {
+            if (instance == null || m_Wrapper.m_MiscActionsCallbackInterfaces.Contains(instance)) return;
+            m_Wrapper.m_MiscActionsCallbackInterfaces.Add(instance);
+            @Exit.started += instance.OnExit;
+            @Exit.performed += instance.OnExit;
+            @Exit.canceled += instance.OnExit;
+            @DebugMusic.started += instance.OnDebugMusic;
+            @DebugMusic.performed += instance.OnDebugMusic;
+            @DebugMusic.canceled += instance.OnDebugMusic;
+        }
+
+        /// <summary>
+        /// Removes <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <remarks>
+        /// Calling this method when <paramref name="instance" /> have not previously been registered has no side-effects.
+        /// </remarks>
+        /// <seealso cref="MiscActions" />
+        private void UnregisterCallbacks(IMiscActions instance)
+        {
+            @Exit.started -= instance.OnExit;
+            @Exit.performed -= instance.OnExit;
+            @Exit.canceled -= instance.OnExit;
+            @DebugMusic.started -= instance.OnDebugMusic;
+            @DebugMusic.performed -= instance.OnDebugMusic;
+            @DebugMusic.canceled -= instance.OnDebugMusic;
+        }
+
+        /// <summary>
+        /// Unregisters <param cref="instance" /> and unregisters all input action callbacks via <see cref="MiscActions.UnregisterCallbacks(IMiscActions)" />.
+        /// </summary>
+        /// <seealso cref="MiscActions.UnregisterCallbacks(IMiscActions)" />
+        public void RemoveCallbacks(IMiscActions instance)
+        {
+            if (m_Wrapper.m_MiscActionsCallbackInterfaces.Remove(instance))
+                UnregisterCallbacks(instance);
+        }
+
+        /// <summary>
+        /// Replaces all existing callback instances and previously registered input action callbacks associated with them with callbacks provided via <param cref="instance" />.
+        /// </summary>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c>, calling this method will only unregister all existing callbacks but not register any new callbacks.
+        /// </remarks>
+        /// <seealso cref="MiscActions.AddCallbacks(IMiscActions)" />
+        /// <seealso cref="MiscActions.RemoveCallbacks(IMiscActions)" />
+        /// <seealso cref="MiscActions.UnregisterCallbacks(IMiscActions)" />
+        public void SetCallbacks(IMiscActions instance)
+        {
+            foreach (var item in m_Wrapper.m_MiscActionsCallbackInterfaces)
+                UnregisterCallbacks(item);
+            m_Wrapper.m_MiscActionsCallbackInterfaces.Clear();
+            AddCallbacks(instance);
+        }
+    }
+    /// <summary>
+    /// Provides a new <see cref="MiscActions" /> instance referencing this action map.
+    /// </summary>
+    public MiscActions @Misc => new MiscActions(this);
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Gameplay" which allows adding and removing callbacks.
     /// </summary>
@@ -694,13 +790,14 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnSetSpell3(InputAction.CallbackContext context);
-        /// <summary>
-        /// Method invoked when associated input action "DebugMusic" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnDebugMusic(InputAction.CallbackContext context);
+    }
+    /// <summary>
+    /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Misc" which allows adding and removing callbacks.
+    /// </summary>
+    /// <seealso cref="MiscActions.AddCallbacks(IMiscActions)" />
+    /// <seealso cref="MiscActions.RemoveCallbacks(IMiscActions)" />
+    public interface IMiscActions
+    {
         /// <summary>
         /// Method invoked when associated input action "Exit" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
@@ -708,5 +805,12 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnExit(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "DebugMusic" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnDebugMusic(InputAction.CallbackContext context);
     }
 }

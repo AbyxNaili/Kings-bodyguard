@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Unity.VisualScripting.Antlr3.Runtime;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -113,13 +114,18 @@ public class PlayerController : MonoBehaviour
 
         _inputActions.Gameplay.Dash.performed += _ => TryDash();
 #if UNITY_EDITOR
-        _inputActions.Gameplay.Exit.performed += _ =>
-            UnityEditor.EditorApplication.isPlaying = false;
+        _inputActions.Misc.Exit.performed += _ => UnityEditor.EditorApplication.isPlaying = false;
 #else
         _inputActions.Gameplay.Exit.performed += _ => Application.Quit();
 #endif
 
-        //_inputActions.Gameplay.Parry.performed += _ => TryParry();
+        health.SetMaxHealth(
+            (int)(
+                UpgradeManager.Instance.GetUpgradeCoeficient(UpgradeType.MaxHealth)
+                * health.MaxHealth
+            )
+        );
+        health.SetHealth(LevelManager.Instance.PlayerHealth);
     }
 
     private void Start()
@@ -143,6 +149,16 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
+        if (GlobalGameManager.Instance.Paused)
+        {
+            _inputActions.Gameplay.Disable();
+            return;
+        }
+        else if (!_inputActions.Gameplay.enabled)
+        {
+            _inputActions.Gameplay.Enable();
+        }
+
         switch (currentState)
         {
             case State.Idle:

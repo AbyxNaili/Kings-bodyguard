@@ -124,12 +124,28 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1003014709212904292, guid: fe3cdac349c7288449493c8d4fa91183, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1003014709212904292, guid: fe3cdac349c7288449493c8d4fa91183, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1003014709212904292, guid: fe3cdac349c7288449493c8d4fa91183, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -318
+      value: 34
+      objectReference: {fileID: 0}
+    - target: {fileID: 3152701764548456925, guid: fe3cdac349c7288449493c8d4fa91183, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3152701764548456925, guid: fe3cdac349c7288449493c8d4fa91183, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3152701764548456925, guid: fe3cdac349c7288449493c8d4fa91183, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -318
+      value: 34
       objectReference: {fileID: 0}
     - target: {fileID: 7105811527555687665, guid: fe3cdac349c7288449493c8d4fa91183, type: 3}
       propertyPath: m_Pivot.x
@@ -236,8 +252,16 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8168207338971818384, guid: fe3cdac349c7288449493c8d4fa91183, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8168207338971818384, guid: fe3cdac349c7288449493c8d4fa91183, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8168207338971818384, guid: fe3cdac349c7288449493c8d4fa91183, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -318
+      value: 34
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 3564196026708741927, guid: fe3cdac349c7288449493c8d4fa91183, type: 3}

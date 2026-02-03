@@ -89,7 +89,9 @@ public class MageEnemyController : MonoBehaviour
             paused = false;
             agent.isStopped = false;
         }
-        // Run the logic for the current state every frame
+        if (paused)
+            return;
+
         switch (currentState)
         {
             case State.Idle:
