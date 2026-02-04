@@ -8,6 +8,8 @@ public class HudManager : MonoBehaviour
 	private GameObject playing;
 	[SerializeField]
 	private GameObject upgrade;
+	[SerializeField]
+	private GameObject vicotry;
 
 	[SerializeField]
 	private TextMeshProUGUI upgradeSouls;
@@ -41,8 +43,31 @@ public class HudManager : MonoBehaviour
 
 	public void SwitchUpgrade()
 	{
+		//GameSceneManager.Instance.Restart();
 		upgrade.SetActive(true);
 		playing.SetActive(false);
+	}
+
+	public void SwitchVictory()
+	{
+		playing.SetActive(false);
+		vicotry.SetActive(true);
+	}
+
+	public void Exit()
+	{
+#if UNITY_EDITOR
+		UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
+	}
+
+	public void Restart()
+	{
+		//GameSceneManager.Instance.Restart();
+		playing.SetActive(true);
+		vicotry.SetActive(false);
 	}
 
 	public void UpgradeAttackDamage()

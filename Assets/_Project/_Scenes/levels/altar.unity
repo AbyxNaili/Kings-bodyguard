@@ -1860,9 +1860,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1945751759237062648, guid: 8c286417f8a5a2d458ac4e1288ddabfc, type: 3}
+      propertyPath: m_AdditionalShaderChannelsFlag
+      value: 25
+      objectReference: {fileID: 0}
     - target: {fileID: 3879636195978662808, guid: 8c286417f8a5a2d458ac4e1288ddabfc, type: 3}
       propertyPath: m_LocalPosition.z
       value: -7.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4774830695230193836, guid: 8c286417f8a5a2d458ac4e1288ddabfc, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 1200
+      objectReference: {fileID: 0}
+    - target: {fileID: 4774830695230193836, guid: 8c286417f8a5a2d458ac4e1288ddabfc, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 700
       objectReference: {fileID: 0}
     - target: {fileID: 4788388520725634519, guid: 8c286417f8a5a2d458ac4e1288ddabfc, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1895,6 +1907,10 @@ PrefabInstance:
     - target: {fileID: 8524977399089773028, guid: 8c286417f8a5a2d458ac4e1288ddabfc, type: 3}
       propertyPath: m_Name
       value: PlayerContainer
+      objectReference: {fileID: 0}
+    - target: {fileID: 8990919578495681018, guid: 8c286417f8a5a2d458ac4e1288ddabfc, type: 3}
+      propertyPath: m_Name
+      value: Victory
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
