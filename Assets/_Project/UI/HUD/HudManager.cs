@@ -38,12 +38,11 @@ public class HudManager : MonoBehaviour
 	{
 		playing.SetActive(true);
 		upgrade.SetActive(false);
-		GameSceneManager.Instance.Restart();
 	}
 
 	public void SwitchUpgrade()
 	{
-		//GameSceneManager.Instance.Restart();
+		GameSceneManager.Instance.Restart();
 		upgrade.SetActive(true);
 		playing.SetActive(false);
 	}
@@ -65,7 +64,7 @@ public class HudManager : MonoBehaviour
 
 	public void Restart()
 	{
-		//GameSceneManager.Instance.Restart();
+		GameSceneManager.Instance.Restart();
 		playing.SetActive(true);
 		vicotry.SetActive(false);
 	}
