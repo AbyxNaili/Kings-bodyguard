@@ -36,6 +36,7 @@ public class HudManager : MonoBehaviour
 	{
 		playing.SetActive(true);
 		upgrade.SetActive(false);
+		GameSceneManager.Instance.Restart();
 	}
 
 	public void SwitchUpgrade()
