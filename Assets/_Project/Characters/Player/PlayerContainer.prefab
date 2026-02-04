@@ -198,7 +198,7 @@ Transform:
   m_GameObject: {fileID: 3293332323867857443}
   serializedVersion: 2
   m_LocalRotation: {x: 0.5, y: -0, z: -0, w: 0.8660254}
-  m_LocalPosition: {x: 0, y: 8.660254, z: -5}
+  m_LocalPosition: {x: 0, y: 8.6602545, z: -5.0000005}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -336,6 +336,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 708035702987056667}
     m_Modifications:
+    - target: {fileID: -8435658663263681326, guid: d0e05faeae6a98f4ca4694ac987dabcc, type: 3}
+      propertyPath: healthbar
+      value: 
+      objectReference: {fileID: 1041050364856852387}
     - target: {fileID: -8435658663263681326, guid: d0e05faeae6a98f4ca4694ac987dabcc, type: 3}
       propertyPath: moveSpeed
       value: 1.75
@@ -515,6 +519,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ff1a629c27b89fd4b8de1698f757b78d, type: 3}
+--- !u!114 &1041050364856852387 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2684408784743011190, guid: ff1a629c27b89fd4b8de1698f757b78d, type: 3}
+  m_PrefabInstance: {fileID: 3112658438268570837}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e34017e7896f1ca468bf4cabef779f05, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!114 &2068143325556131528 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3999732197559929373, guid: ff1a629c27b89fd4b8de1698f757b78d, type: 3}

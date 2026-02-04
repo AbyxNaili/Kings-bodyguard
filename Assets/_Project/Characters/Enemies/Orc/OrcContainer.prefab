@@ -53,6 +53,10 @@ PrefabInstance:
       propertyPath: m_TranslationOffsets.Array.data[0].z
       value: 1.85206
       objectReference: {fileID: 0}
+    - target: {fileID: 1803684536932653424, guid: fab79c5f7a606e640913939497068027, type: 3}
+      propertyPath: health
+      value: 
+      objectReference: {fileID: 1507388442006685376}
     - target: {fileID: 2614828123014399878, guid: fab79c5f7a606e640913939497068027, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.32244998
@@ -101,11 +105,27 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 1.196001
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    - target: {fileID: 8877829987790518094, guid: fab79c5f7a606e640913939497068027, type: 3}
+      propertyPath: health
+      value: 
+      objectReference: {fileID: 1507388442006685376}
+    m_RemovedComponents:
+    - {fileID: 410743958750724830, guid: fab79c5f7a606e640913939497068027, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fab79c5f7a606e640913939497068027, type: 3}
+--- !u!114 &1507388442006685376 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4944406809312109083, guid: fab79c5f7a606e640913939497068027, type: 3}
+  m_PrefabInstance: {fileID: 5797643478767019227}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a0b09acda7885a48bccec57d9eb7743, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
 --- !u!4 &8375818258392884061 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2614828123014399878, guid: fab79c5f7a606e640913939497068027, type: 3}
