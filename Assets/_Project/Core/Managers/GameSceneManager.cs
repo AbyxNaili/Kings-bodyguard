@@ -53,6 +53,7 @@ public class GameSceneManager : MonoBehaviour
 
     public void Restart()
     {
+        UpgradeManager.Instance.ResetUpgrades();
         LevelManager.Instance.Reset();
         StartCoroutine(LoadSceneRoutine(0));
     }

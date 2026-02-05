@@ -938,6 +938,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Floor
       objectReference: {fileID: 0}
+    - target: {fileID: 3063090169321484991, guid: ab5133b41c1543645b65a7512a150287, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 3103641713525512287, guid: ab5133b41c1543645b65a7512a150287, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 3450743299870421909, guid: ab5133b41c1543645b65a7512a150287, type: 3}
       propertyPath: m_LocalScale.y
       value: 12
@@ -958,6 +966,14 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: e3fe8e7391c874d46ac2f6776df47d1e, type: 2}
+    - target: {fileID: 7465642071834642389, guid: ab5133b41c1543645b65a7512a150287, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7465642071834642389, guid: ab5133b41c1543645b65a7512a150287, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.037
+      objectReference: {fileID: 0}
     - target: {fileID: 8212339597915533919, guid: ab5133b41c1543645b65a7512a150287, type: 3}
       propertyPath: m_Enabled
       value: 0

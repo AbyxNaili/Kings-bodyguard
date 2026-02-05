@@ -6,6 +6,9 @@ public class RockController : MonoBehaviour
     private Transform controlledTransform;
 
     [SerializeField]
+    private DamageSource damageSource;
+
+    [SerializeField]
     private float speed;
 
     [SerializeField]
@@ -47,5 +50,14 @@ public class RockController : MonoBehaviour
     private void OnDestroy()
     {
         Instantiate(particlePrefab, controlledTransform.position, Quaternion.identity);
+    }
+
+    void OnTriggerEnter(Collider other)
+    {
+        if (!other.TryGetComponent<Hurtbox>(out var hurtbox))
+        {
+            damageSource.OnHit();
+            Destroy(gameObject);
+        }
     }
 }

@@ -38,6 +38,14 @@ public class UpgradeManager : MonoBehaviour
         }
     }
 
+    public void ResetUpgrades()
+    {
+        foreach (var upgrade in _upgrades.Values)
+        {
+            upgrade.ResetUpgrade();
+        }
+    }
+
     public bool TryIncreaseUpgrade(UpgradeType upgradeType)
     {
         var upgrade = _upgrades[upgradeType];

@@ -2,6 +2,7 @@ public class Upgrade
 {
     private float _upgradeStep;
     private int _basePrice;
+    private int _baseCoef;
 
     public float UpgradeValue;
     public int UpgradeLevel = 0;
@@ -19,5 +20,11 @@ public class Upgrade
         GlobalGameManager.Instance.CurrentSouls -= UpgradePrice;
         UpgradeValue += _upgradeStep;
         UpgradeLevel++;
+    }
+
+    public void ResetUpgrade()
+    {
+        UpgradeValue = _baseCoef;
+        UpgradeLevel = 0;
     }
 }
