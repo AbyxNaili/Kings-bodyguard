@@ -1492,6 +1492,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 06e336f10fde52e4f9e97a8796d44045, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MageEnemyController
+<<<<<<< Updated upstream
+=======
+  soulReward: 15
+>>>>>>> Stashed changes
   detectionRange: 15
   castRange: 8
   rotationSpeed: 5

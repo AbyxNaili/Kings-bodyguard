@@ -143,11 +143,6 @@ public class MageEnemyController : MonoBehaviour
             else
                 currentState = State.Idle;
         }
-        else if (distance > detectionRange * 1.5f)
-        {
-            currentState = State.Idle;
-            agent.isStopped = true;
-        }
     }
 
     void HandleAttack()
@@ -209,6 +204,8 @@ public class MageEnemyController : MonoBehaviour
 
     void OnDrawGizmosSelected()
     {
+        if (transform.parent == null)
+            return;
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(transform.parent.position, detectionRange);
         Gizmos.color = Color.cyan;
