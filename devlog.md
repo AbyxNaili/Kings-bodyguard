@@ -69,3 +69,27 @@
 |---|---|---|
 | Revise all game managers | Dominik Masár | 1 |
 | Add level switching | Dominik Masár | 5 |
+
+## Week of January 19, 2026 - January 25, 2026
+
+| Task | Author | Hours |
+|---|---|---|
+| Revise all game managers | Dominik Masár | 1 |
+| Add level switching | Dominik Masár | 5 |
+| Boss animations | Lilian Skybů | 1 |
+
+## Week of January 26, 2026 - February 1, 2026
+
+| Task | Author | Hours |
+|---|---|---|
+| Animation improvements | Lilian Skybů | 2 |
+| Environmental improvements | Lilian Skybů | 3 |
+| Enemy placements | Lilian Skybů | 1 |
+
+## Week of February 2, 2026 - February 8, 2026
+
+| Task | Author | Hours |
+|---|---|---|
+| Merge everything together | Lilian Skybů | 5 |
+| Debugging game | Lilian Skybů | 3 |
+| Victory screeen | Lilian Skybů | 2 |
