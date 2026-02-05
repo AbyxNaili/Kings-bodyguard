@@ -3371,10 +3371,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c9718ccfb6bc6140b21f370c0a256b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeEnemyController
-<<<<<<< Updated upstream
-=======
-  soulReward: 10
->>>>>>> Stashed changes
   detectionRange: 10
   attackRange: 2
   attackCooldown: 1.5
