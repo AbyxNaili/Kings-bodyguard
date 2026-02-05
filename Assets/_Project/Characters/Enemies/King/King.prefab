@@ -1492,6 +1492,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 06e336f10fde52e4f9e97a8796d44045, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MageEnemyController
+  soulReward: 15
   detectionRange: 15
   castRange: 8
   rotationSpeed: 5
@@ -1527,6 +1528,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DamageHandler
   hurtbox: {fileID: 7117639118075445653}
   health: {fileID: 7955384422602260560}
+  Invincible: 0
 --- !u!1 &5416784480504301232
 GameObject:
   m_ObjectHideFlags: 0

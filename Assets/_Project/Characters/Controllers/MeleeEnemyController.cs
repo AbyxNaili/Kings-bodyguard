@@ -136,11 +136,6 @@ public class MeleeEnemyController : MonoBehaviour
             else
                 currentState = State.Idle;
         }
-        else if (distance > detectionRange * 1.5f)
-        {
-            currentState = State.Idle;
-            agent.isStopped = true;
-        }
     }
 
     void HandleAttack()
@@ -192,10 +187,12 @@ public class MeleeEnemyController : MonoBehaviour
 
     void OnDrawGizmosSelected()
     {
+        if (transform.parent == null)
+            return;
         Gizmos.color = Color.yellow;
-        //Gizmos.DrawWireSphere(transform.parent.position, detectionRange);
+        Gizmos.DrawWireSphere(transform.parent.position, detectionRange);
         Gizmos.color = Color.red;
-        //Gizmos.DrawWireSphere(transform.parent.position, attackRange);
+        Gizmos.DrawWireSphere(transform.parent.position, attackRange);
     }
 
     void HandleDeath()
